@@ -1,0 +1,14 @@
+// node test.js : quick checks of the rules without a browser. Exits with an error if anything breaks. Takes a few seconds.
+const fs = require('fs'), assert = require('assert'), read = f => fs.readFileSync(__dirname + '/' + f, 'utf8'), m = { exports: {} };
+new Function('module', read('engine.js') + '\n' + read('battle.js'))(m); const E = m.exports, clone = s => JSON.parse(JSON.stringify(s));
+const check = (name, f) => { f(); console.log('ok', name); };
+
+check('every nation starts and plays on both maps', () => { for (const era in E.ERAS) for (const n of E.eraNations(era)) for (const map in E.MAPS) {
+  const nat = E.lineup({ era, nat: [n] }); assert.equal(new Set(nat.map(x => E.ROSTER[x].seat)).size, 3); let s = E.newGame(5, 1, 70, { era, nat, map }); assert.equal(s.cities.length, 3); for (let i = 0; i < 12 && !s.over; i++) { E.endTurn(s); s = clone(s); } } });
+check('whole games end, with sane numbers', () => { for (const [map, last] of [['random', 70], ['random', 30], ['europe', 70]]) for (let g = 0; g < 4; g++) { let s = E.newGame(90 + g, g % 3, last, { map, era: 'mix', nat: E.lineup({}) });
+  for (let i = 0; !s.over; i++) { assert(i < 80); for (const q of [...s.cards]) E.answer(s, q.id, q.k === 'battle' ? 1 : 0); E.endTurn(s); for (const a of s.armies) assert(E.troops(a) > 0 && a.tile >= 0); for (const c of s.civs) assert(isFinite(c.gold) && isFinite(c.sci)); s = clone(s); } } });
+check('the council steers only until you give an order', () => { const s = E.newGame(5); assert(s.civs[0].auto); E.setDirective(s, 'war', true); for (let i = 0; i < 3; i++) E.endTurn(s); assert(!s.civs[0].auto && s.civs[0].directive === 'war'); });
+check('a battle left to the general follows the odds on the card', () => { let p = 0, w = 0; const N = 60; for (let g = 0; g < N; g++) { const s = E.newGame(400 + g * 13); s.civs[0].met = [1, 2]; E.declare(s, 0, 2); const k = E.citiesOf(s, 2)[0], land = i => s.tiles[i].t !== 'sea', a = E.NB[k.tile].find(land), e = E.NB[a].find(i => land(i) && i !== k.tile); if (e == null) continue;
+  const mk = (civ, tile, foot, id) => ({ id, civ, name: 'x', trait: 'rider', tile, foot, bow: 3, horse: 1, siege: 0, xp: 0, perk: [], order: { k: 'defend' }, stance: 'steady', note: '' }); s.armies = [mk(0, a, 5, 9001), mk(2, e, 4, 9002)]; const b = E.startBattle(s, { army: 9001, foe: 9002 }); p += b.odds; E.runOut(s, b); w += b.over.win === 0; } assert(Math.abs(p - w) / N < .2, `card ${p / N}, general ${w / N}`); });
+check('old saves open', () => { const s = E.newGame(5); for (let i = 0; i < 5; i++) E.endTurn(s); const g = clone(s); g.v = 4; delete g.nat; delete g.era; delete g.map; const n = E.migrate(g); assert.equal(n.v, 5); E.seat(n.nat, n.era, n.map); E.endTurn(n); });
+check('all scripts parse', () => { for (const f of ['engine.js', 'battle.js', 'ai.js', 'ui.js']) new Function(read(f)); });

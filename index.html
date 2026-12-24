@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Empire</title>
+<meta name="claude:search" content="Empire is a turn-based strategy game for one player on a phone. You start with one city run by hand and grow to a realm run by orders to scouts, mayors, generals and scholars. Battles can be commanded company by company or left to the general. Two rival leaders bargain with you. Bright painted hex map with red banners. A 4X, civilization-building game built around delegation.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Grenze:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="app">
+  <header id="top"></header>
+  <main id="stage"><svg id="map" role="application" aria-label="Map of the known world"><g id="cam"><g id="land"></g><g id="units"></g></g></svg>
+    <div id="news" role="status"></div>
+    <div id="pickbar" hidden></div>
+    <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zhome" aria-label="Go to capital">⌂</button></div>
+  </main>
+  <section id="tray" aria-live="polite"></section>
+  <nav id="dock"></nav>
+</div>
+<section id="field" hidden></section>
+<div id="veil" hidden><section id="sheet" role="dialog" aria-modal="true" tabindex="-1"></section></div>
+<script src="engine.js"></script>
+<script src="battle.js"></script>
+<script src="ai.js"></script>
+<script src="ui.js"></script>
+</body></html>

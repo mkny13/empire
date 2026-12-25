@@ -18,7 +18,7 @@ Scouts: ${names(s.scouts.map(u => u.name))}
 Rival nations met: ${names(s.civs[0].met.filter(c => alive(s, c)).map(c => `${NATIONS[c].name} (${atWar(s, 0, c) ? 'at war' : 'at peace'})`))}
 Known independent peoples: ${names(tribesOf(s).filter(x => s.seen[x.tile]).map(x => x.who))}
 Known rival cities: ${names(s.cities.filter(k => k.civ && s.seen[k.tile]).map(k => `${k.name} of the ${NATIONS[k.civ].name}`))}
-Research goals: ${names(Object.keys(TECH).filter(t => !has(s, 0, t)).map(t => `${t} (${TECH[t].n}: ${TECH[t].d})`))}
+Research goals: ${names(techs(s).filter(t => !has(s, 0, t)).map(t => `${t} (${TECH[t].n}: ${TECH[t].d})`))}
 Reply with JSON only: {"orders":[...],"reply":"one short sentence to the ruler, only if something could not be done or needs asking, otherwise empty"}
 Each order is one of:
 {"do":"mayors","focus":"balanced|growth|production|science|war|wealth|expand, or two joined with +, such as science+wealth","city":"city name, or null for all"}

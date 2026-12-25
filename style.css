@@ -29,7 +29,7 @@ h2{font-size:28px}h3{font-size:21px;margin:18px 0 8px}p{margin:6px 0}
 .opts{display:grid;gap:8px;margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
 .btn{min-height:46px;border-radius:12px;background:var(--soft);padding:7px 12px;font-weight:800;text-align:center;line-height:1.2}.btn small{display:block;font-weight:500;font-size:13px;color:var(--dim);margin-top:2px}
 .btn.on{background:var(--plum);color:#fff}.btn.on small{color:#d9c5e6}.btn.wax{background:var(--wax);color:#fff}.btn.wax small{color:#ffe2df}.btn:disabled{opacity:.45;cursor:default}.btn.l{text-align:left}
-#dock{display:grid;grid-template-columns:1fr 1fr 1fr 1.5fr;gap:8px;background:var(--paper);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));position:relative}
+#dock{display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr 48px;gap:6px;background:var(--paper);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));position:relative}
 #dock button{min-height:52px;border-radius:14px;background:var(--soft);font-weight:800;font-size:15px;line-height:1.15}#dock .end{background:var(--wax);color:#fff;font-size:17px}#dock .end small{display:block;font-size:13px;font-weight:500}
 #veil{position:fixed;inset:0;background:#1a0b2499;display:flex;align-items:flex-end;justify-content:center;z-index:5}
 #sheet{background:var(--paper);width:100%;max-width:760px;max-height:88%;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain;outline:0}
@@ -61,3 +61,4 @@ h2{font-size:28px}h3{font-size:21px;margin:18px 0 8px}p{margin:6px 0}
 
 .pickn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0}.pickn span{flex:0 0 96px}.pickn select{flex:1;min-width:0;font:inherit;color:inherit;background:var(--paper,transparent);border:1px solid currentColor;border-radius:10px;padding:10px 8px;min-height:44px}.pickn option{color:#222;background:#fff}
 details{margin-top:10px}summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;border-radius:12px;background:var(--soft);padding:7px 12px}
+#dock .skip{background:#8f1712}#dock .skip:disabled{opacity:.4}

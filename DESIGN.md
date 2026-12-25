@@ -63,9 +63,9 @@ Battlefield · You move companies or pick a plan · Left alone, the general figh
 | Choice | Options |
 | --- | --- |
 | When | Mixed, about 210 BC, about 1190, or about 1590. A dated era keeps everyone within roughly one lifetime |
-| Who | Your nation, how many rivals, and each rival by name or “Surprise me”. The real map starts with as many as fit, up to nine. Random land has two to four |
+| Who | Your nation, how many rivals, and each rival by name or “Surprise me”. The real map starts with as many as fit, up to nine. Random land has two to four, three to start with |
 | Where | Random land, or a real map of Europe and the Mediterranean |
-| How long | 70 turns, or a faster 30 |
+| How long | 250 turns to start with, or 150, 400, or a quick 70. A 70-turn game has three ages, the longer ones five |
 | Against | Gentle, Fair or Hard. Rivals earn less, the same or more |
 
 The nations in each era:
@@ -83,7 +83,7 @@ The nations in each era:
 
 ## A turn, and how a game ends
 
-A turn is a short stack of cards, any orders you want to change, then End turn. A full game is 70 turns. The short game is 30, with research twice as fast and city production half as fast again.
+A turn is a short stack of cards, any orders you want to change, then End turn. A standard game is 150 turns, a long one 250 and an epic 400; a quick game is 70. The ▸▸ button plays on for up to 15 turns and stops for a card, bad news or the end. A 70-turn game can be carried on to 250, even after its last turn, unless a conquest ended it.
 
 1. **Answer the cards.** Each is one question from one person, with two to four buttons.
 2. **Change orders if you want.** Standing orders keep running until you replace them.
@@ -93,9 +93,9 @@ Skipping a card is allowed. Promotions and policies wait for you. A battle is fo
 
 | Ending | How it happens |
 | --- | --- |
-| Learning | A nation finishes The Scientific Revolution, the last research project |
+| Learning | A nation finishes the last research project: The Scientific Revolution in 70 turns, The Moon Landing in longer games |
 | Peaceful ambition | A nation keeps up leadership, trade, culture or a long peace for long enough |
-| Conquest | A nation holds every capital, or more than half of them when there are more than three nations. You also lose if your last city falls |
+| Conquest | A nation holds every capital, or more than half of them when there are more than three nations. Longer games also ask for half of all cities. You also lose if your last city falls |
 | Score | The turns run out; people, cities, buildings, research and land all count |
 | Called early | From turn 20, every 10 turns, the council may offer to call a decided game, won or lost |
 
@@ -106,7 +106,7 @@ Orders are standing instructions. Each person reports what they are doing and wh
 | Who | What you can order | What they work out | When they ask you |
 | --- | --- | --- | --- |
 | Mayors | One of seven priorities, or two blended, for the realm or one city: balanced, growth, production, science, war, wealth, expand. A city keeps its own order until you lift it | What to build, which land to work, when to send settlers | Builds in hands-on cities |
-| Generals, broad | Defend the realm, conquer a nation, raid its farms, or clear the way for settlers by beating unfriendly peoples one by one | Which target first, the route, when to gather or join forces | Battles, near-miss assaults, promotions |
+| Generals, broad | Defend the realm, conquer a nation, raid its farms, or clear the way for settlers by beating unfriendly peoples one by one | Which target first, the route, when to gather or join forces. They look for enemy cities nobody has found yet | Battles, near-miss assaults, promotions |
 | Generals, narrow | Take a named city or village, or hold a place on the map | The route and the timing | The same |
 | Scouts | Explore anywhere, explore a direction, or watch a rival’s border | Where to look next, sweeping outward from the capital with little backtracking; troop counts at the border | Encounters |
 | Settlers | Go to a tile you pick, settle on the spot, or go home | The best land they can reach. If they know of none, they look for up to six turns | Never; they report |
@@ -143,13 +143,24 @@ Towns develop the same way:
 | Market | Half as much gold again |
 | Fort | Walls, and troops recover faster there |
 
-Research has 18 projects across three ages. Entering the second and third ages lets you choose one of three permanent policies.
+Research has 18 projects across three ages, and 15 more across the industrial and modern ages in games longer than 70 turns. Entering each age after the first lets you choose one of three permanent policies. In long games, 15% of any gold above 300 goes to research each turn, at 0.4 science per gold.
 
 ## War
 
 ### The campaign
 
-Armies are groups of companies under a named general. Generals gather at least five companies before a distant assault, join forces when they share a target, and fall back on cities when outnumbered. They earn a promotion after their first, third and fifth wins.
+War is meant to be a run of quick campaigns, not a slow wave. Armies are groups of companies under a named general. Generals gather at least five companies before a distant assault, join forces when they share a target, and fall back on cities when outnumbered. They earn a promotion after their first, third and fifth wins.
+
+An army on campaign keeps its pace:
+
+- **Speed.** A turn’s march is three steps, or six on the real map, up from two and four. Horse, a swift general, Steam and the Combustion Engine each add more. Land you own costs half as much to cross, and a quarter once you have Railways.
+- **Reinforcements travel by themselves.** Up to three companies a turn leave nearby cities for an army on the attack, so it need not walk home.
+- **Winning keeps you moving.** An army that wins may act again the same turn. When a city falls to a strong army, weakly held places nearby may open their gates: 35% each, or 60% if a capital fell. A place does this only once.
+- **No road is not the end.** If peaceful neighbours block the way, a general crosses their land. That costs 3 trust a turn, or 1 with a trade pact.
+- **Crowds are wasteful.** A general can use 16 companies at once in the first age and 4 more in each later age. Any beyond that fight at a quarter of their worth, so two armies on two roads beat one crowd.
+- **Overstretch.** Past a size that grows with each age, 12 places on the real map and 8 on random land in the first, conquered places with no troops nearby may rise and return to their founders. A captured city keeps one company as its garrison for eight turns.
+
+The last three apply only to games longer than 70 turns.
 
 **Surprise attacks.** A general can march on a nation you are at peace with. War begins when they cross the border or strike. They fight 20% stronger for three turns, but the victim’s trust falls by 55 instead of 30, and every other nation’s by 20. Declaring war first avoids both extra costs, and pleases anyone already fighting that nation.
 
@@ -227,7 +238,7 @@ A nation can pursue several peaceful ambitions at once, and everyone can see the
 | Culture | Four wonders, and 75% more culture than any rival | 8 turns |
 | Long peace | 25% more people than any rival, and no wars | 20 turns |
 
-Countdowns can start from turn 30. The short game halves the hold times, eases some targets and opens at turn 12.
+In a 70-turn game, countdowns can start from turn 30. In longer games that turn grows with the length, so it is 107 in a game of 250, and hold times grow with its square root, so 8 turns become 15.
 
 - **Your people lean toward it.** Envoys go out on their own for leadership and trade. Mayors favour markets, wonders or granaries.
 - **Wonders** are real and one of a kind, from the Great Library to the Taj Mahal. A captured city brings its wonders with it.
@@ -249,7 +260,7 @@ These numbers come from engine.js. Change both together.
 
 ### Research
 
-A project takes its cost in science. Cities make science; 65% of it counts, or twice that in the short game.
+A project takes its cost in science. Cities make science; 65% of it counts. The costs below are for 70 turns. The next section covers longer games.
 
 | Age | Project | Cost | Needs | Gives |
 | --- | --- | --- | --- | --- |
@@ -273,6 +284,48 @@ A project takes its cost in science. Cities make science; 65% of it counts, or t
 | 3 | The Scientific Revolution | 900 | Printing, Steam | Wins the game |
 
 Army bonuses from Bronze, Ironwork and Powder add together.
+
+### Longer games
+
+These rules apply past 70 turns. “Length” below means the number of turns divided by 70.
+
+- **Research costs** are the listed cost × length to the power 1.2 × an age factor: 0.45, 0.9, 1.7, 2.8 and 4.2 from the first age to the fifth. The Scientific Revolution is listed at 240 instead of 900 and no longer ends the game. The Moon Landing does.
+- **Conquest** needs every capital with up to three nations, 70% of them with four to six, and more than half with seven or more. It also needs half of all cities.
+- **Capitals** defend at 1.7 times strength instead of 1.25.
+- **Giants draw enemies.** Rivals go to war more readily with a nation far larger than the average.
+- **Rivals on the real map** aim for 8 places at the start and one more every 8, 5.5 or 4 turns, from Gentle to Hard. For everyone there, each place beyond the twelfth adds another 8 work to the price of settlers.
+
+| Age | Project | Listed cost | Needs | Gives |
+| --- | --- | --- | --- | --- |
+| 4 | Public Schooling | 260 | The Scientific Revolution | Universities: +6 science, then +25% |
+| 4 | Sanitation | 260 | The Scientific Revolution, Medicine | Hospitals: +5 food |
+| 4 | Economics | 280 | The Scientific Revolution, Banking | Stock exchanges: +6 gold, then +25% |
+| 4 | Rifled Arms | 300 | The Scientific Revolution, Powder | Armies 70% stronger |
+| 4 | Railways | 320 | The Scientific Revolution | Own land crossed four times as fast; +10% production |
+| 4 | Steel | 340 | Railways, Ironwork | Factories: +5 production, then +25% |
+| 4 | Electricity | 380 | Public Schooling, Steel | +20% production |
+| 4 | Telegraph | 380 | Public Schooling, Railways | +2 influence; museums: +3 culture, +2 gold |
+| 5 | Radio | 480 | Telegraph, Electricity | Culture grows half as fast again |
+| 5 | Antibiotics | 480 | Sanitation, Public Schooling | Cities grow a quarter faster |
+| 5 | The Combustion Engine | 520 | Electricity, Rifled Arms | Armies 90% stronger and two steps faster |
+| 5 | Flight | 600 | The Combustion Engine | Armies see farther and hit cities 25% harder |
+| 5 | Atomic Physics | 640 | Electricity, Public Schooling | Laboratories: +10 science, then +25% |
+| 5 | Computers | 760 | Radio, Atomic Physics | +25% science |
+| 5 | The Moon Landing | 1800 | Computers, Flight | Wins the game |
+
+| Wonder | Cost | Needs | Gives |
+| --- | --- | --- | --- |
+| Suez Canal | 260 | Economics | +10 gold |
+| Eiffel Tower | 280 | Steel | +4 gold, +2 influence |
+| Statue of Liberty | 280 | Telegraph | +3 influence |
+| Hoover Dam | 320 | Electricity | +12 production |
+| Empire State Building | 360 | The Combustion Engine | +12 gold, +1 influence |
+| Sydney Opera House | 380 | Radio | +4 influence |
+
+| Policy | Options |
+| --- | --- |
+| Fourth age | Public works: +2 production in every city. Conscription: troops a quarter cheaper. Public health: +2 food in every city |
+| Fifth age | Mass production: production +20%. League of nations: +3 influence. Research grants: science +20% |
 
 ### Land and growth
 
@@ -359,6 +412,22 @@ Rivals add up the value of every item, and agree if the total clears a bar that 
 
 ## Balance
 
+**Long games** of 250 turns were measured with three rivals on random land, 12 games per figure, and nine rivals on the real map, 4 games per figure. Chance alone would give 25% and 10%.
+
+| Ruler | Map | Gentle | Fair | Hard |
+| --- | --- | --- | --- | --- |
+| Expands, spends well, aims for research | Random land | 75% | 58% | 25% |
+| Same | Real map | 100% | 50% | 0% |
+| Attacks early and keeps attacking | Random land | Not measured | 75% | Not measured |
+| Builds for 70 turns, then conquers | Random land | Not measured | 58% | Not measured |
+| Builds for 70 turns, then conquers | Real map | Not measured | 0% | Not measured |
+
+- **Conquest moves.** On random land conquerors won around turns 70 to 110. On the real map the conqueror took 48 cities a game on average, against none before armies sped up, but a rival finished the last project first. Winning there by conquest alone has not been seen yet.
+- **Only pressing End turn** won 2 of 12 long games on Fair on random land, and none of 4 on the real map.
+- **Research ends most long games** between turns 170 and 200 of 250, and near turn 265 of 400.
+
+The figures below are from 70-turn games, measured before armies sped up.
+
 Both peaceful and warlike play can win at every difficulty on random land. These win rates come from simple computer-played rulers with random rivals, over 60 games per cell. Treat them as rough.
 
 | Ruler | Gentle | Fair | Hard |
@@ -368,7 +437,6 @@ Both peaceful and warlike play can win at every difficulty on random land. These
 | Only presses End turn | 80% | 48% | 20% |
 
 - **Doing nothing** does as well as playing on Gentle and struggles on Hard. One of three nations would win a third of the time by chance.
-- **The short game** on Fair gives the research ruler 37%, long peace 52%, culture 22% and doing nothing 52%. Culture and research are too hard there.
 - **Peaceful wins** are strong on Fair: leadership 88%, long peace 70%, culture 67% and trade 65%. All four beat plain research, so they may need to be harder.
 - **The real map** was measured with as many rivals as fit, over only 12 games per figure. A ruler who expands and spends well wins about 100%, 83% and 33% from Gentle to Hard. Only pressing End turn wins 67%, 25% and 0%. Among ten equal nations, chance alone would give 10%. The warlike ruler won none of 12 on Fair: 70 turns is short for taking six capitals that far apart.
 
@@ -396,7 +464,7 @@ Empire is a web page with no server, no build step and no outside game code. Fre
 | battle.js | Company battles, and the step that matches them to the card’s odds |
 | ui.js, style.css, index.html | The phone screens |
 | ai.js | Typed orders and Claude, both optional |
-| test.js | Nineteen checks: rules, both maps, every nation, independent peoples, battles, settlers, encounters, older saves |
+| test.js | Twenty-six checks: rules, both maps, every nation, game lengths, campaigns, independent peoples, battles, settlers, encounters, older saves |
 | sim.js, battlesim.js | Computer-played games and battles for checking balance |
 | README.md, AGENTS.md, ROADMAP.md | How to run it, rules for builders, what comes next |
 
@@ -519,6 +587,6 @@ The owner has not decided these. Each blocks only its own roadmap item.
 | Question | Why it matters |
 | --- | --- |
 | Should random land come in larger sizes? | It fits four rivals at most today |
-| Should a bigger game run past 70 turns? | Research costs and ambition countdowns are tuned to 70 |
+| How long should the usual game be? | New games start on 250 turns, a guess; 150 and 400 are one tap away |
 | May rulers in one nation be centuries apart? | Close generations feel natural, but some nations lack three well-documented ones |
 | Which roadmap item comes first? | Rivals and roster change the most code, so later items build on them |

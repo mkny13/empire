@@ -67,6 +67,7 @@ const PERKS = { // generals choose one after battles 1, 3 and 5
 const FOCUS = {
   balanced: { n: 'Balanced', d: 'A bit of everything' },
   growth:   { n: 'Growth', d: 'Food first, more people' },
+  production: { n: 'Production', d: 'Mines, timber and workshops, so everything gets built sooner' },
   science:  { n: 'Science', d: 'Libraries and scholars' },
   war:      { n: 'War', d: 'Troops, barracks and walls' },
   wealth:   { n: 'Wealth', d: 'Markets and gold' },
@@ -188,6 +189,61 @@ const ROSTER = {
     cities: [['Kraków', 19.9, 50.1], ['Warsaw', 21, 52.2], ['Gdańsk', 18.7, 54.3], ['Vilnius', 25.3, 54.7], ['Poznań', 16.9, 52.4], ['Lwów', 24, 49.8], ['Kyiv', 30.5, 50.5], ['Riga', 24.1, 56.9], ['Lublin', 22.6, 51.2]],
     mayors: ['Anna Jagiellon', 'Lew Sapieha', 'Piotr Skarga', 'Sebastian Klonowic', 'Krystyna Radziwiłł', 'Jan Kochanowski'],
     generals: ['Jan Zamoyski', 'Stanisław Żółkiewski', 'Krzysztof Radziwiłł', 'Jan Karol Chodkiewicz', 'Konstanty Ostrogski'] },
+  numidia: { era: 'punic', seat: 'cirta', name: 'Kingdom of Numidia', adj: 'Numidian', key: 'numid', leader: 'Masinissa', style: 'warrior',
+    who: 'King of the Numidians from about 202 to 148 BC, who left Carthage for Rome and helped win Zama with his horsemen. United the tribes, planted fields where there had been pasture, and still rode bareback in old age. Bold, watchful, long in memory, and always ready to test a border.',
+    cities: [['Cirta', 6.6, 36.4], ['Thugga', 9.2, 36.4], ['Zama', 9.1, 35.9], ['Theveste', 8.1, 35.4], ['Iol', 2.2, 36.6], ['Icosium', 3.1, 36.8], ['Siga', -1.5, 35.2], ['Capsa', 8.8, 34.4]],
+    mayors: ['Micipsa', 'Mastanabal', 'Capussa', 'Hiempsal'],
+    generals: ['Gulussa', 'Naravas', 'Vermina', 'Lacumazes', 'Jugurtha'] },
+  seleucid: { era: 'punic', seat: 'antioch', name: 'Seleucid Empire', adj: 'Seleucid', key: 'seleuc', leader: 'Antiochus III', style: 'warrior',
+    who: 'King from 222 to 187 BC, called the Great, who marched as far as the borders of India to win back his forefathers’ lands and later gambled on war with Rome. Tireless, grand, sure of his right to rule, and generous to cities that open their gates.',
+    cities: [['Antioch', 36.2, 36.2], ['Laodicea', 35.8, 35.5], ['Tarsus', 34.9, 36.9], ['Damascus', 36.3, 33.5], ['Tyre', 35.2, 33.3], ['Side', 31.4, 36.8], ['Jerusalem', 35.2, 31.8], ['Apamea', 36.4, 35.4]],
+    mayors: ['Hermeias', 'Laodice', 'Apollophanes', 'Hegesianax', 'Zeuxis'],
+    generals: ['Achaeus', 'Polyxenidas', 'Theodotus the Aetolian', 'Diognetus', 'Minnion'] },
+  castile: { era: 'cross', seat: 'madrid', name: 'Kingdom of Castile', adj: 'Castilian', key: 'castil', leader: 'Alfonso VIII', style: 'merchant',
+    who: 'King of Castile from 1158 to 1214, crowned as a small child. Won Cuenca, was badly beaten at Alarcos and came back to win at Las Navas de Tolosa. Brought scholars to Palencia and married a daughter of Eleanor of Aquitaine. Patient, courteous, and unwilling to stay beaten.',
+    cities: [['Toledo', -4, 39.9], ['Burgos', -3.7, 42.3], ['Segovia', -4.1, 40.9], ['Cuenca', -2.1, 40.1], ['Valladolid', -4.7, 41.7], ['Soria', -2.5, 41.8], ['Palencia', -4.5, 42], ['Ávila', -4.7, 40.7]],
+    mayors: ['Eleanor of England', 'Rodrigo Jiménez de Rada', 'Berenguela of Castile', 'Martín López de Pisuerga', 'Gonzalo Pérez'],
+    generals: ['Diego López de Haro', 'Nuño Pérez de Lara', 'Fernando Núñez de Lara', 'Álvaro Núñez de Lara', 'Gonzalo Núñez de Lara'] },
+  hungary: { era: 'cross', seat: 'hungary', name: 'Kingdom of Hungary', adj: 'Hungarian', key: 'hungar', leader: 'Béla III', style: 'merchant',
+    who: 'King of Hungary from 1172 to 1196, raised at the court of Constantinople, where he was once heir to the throne. Had petitions put in writing, and was among the richest rulers of his day. Tall, calm, worldly, and careful to stay friends with both east and west.',
+    cities: [['Esztergom', 18.7, 47.8], ['Székesfehérvár', 18.4, 47.2], ['Pécs', 18.2, 46.1], ['Győr', 17.6, 47.7], ['Zagreb', 16, 45.8], ['Eger', 20.4, 47.9], ['Szeged', 20.1, 46.3], ['Buda', 19, 47.5]],
+    mayors: ['Agnes of Antioch', 'Margaret of France', 'Lucas of Esztergom', 'Job of Esztergom'],
+    generals: ['Ampud', 'Mog', 'Farkas Gatal', 'Dominic'] },
+  almohad: { era: 'cross', seat: 'marrakesh', name: 'Almohad Caliphate', adj: 'Almohad', key: 'almohad', leader: 'Yaqub al-Mansur', style: 'warrior',
+    who: 'Caliph from 1184 to 1199, lord of Morocco and al-Andalus, who beat Castile at Alarcos in 1195. Built the great towers of Seville and Rabat and kept the philosopher Ibn Rushd at his court. Stern, learned, exacting about justice, and quick to answer a challenge.',
+    cities: [['Marrakesh', -8, 31.6], ['Fez', -5, 34], ['Rabat', -6.8, 34], ['Seville', -6, 37.4], ['Tlemcen', -1.3, 34.9], ['Ceuta', -5.3, 35.9], ['Meknes', -5.5, 33.9], ['Bougie', 5.1, 36.8]],
+    mayors: ['Ibn Rushd', 'Ibn Zuhr', 'Ahmad ibn Baso', 'al-Jazuli'],
+    generals: ['Abu Yahya ibn Abi Hafs', 'Ibn Sanadid', 'Abd al-Wahid ibn Abi Hafs', 'Ali ibn Reverter'] },
+  denmark: { era: 'cross', seat: 'denmark', name: 'Kingdom of Denmark', adj: 'Danish', key: 'danish', leader: 'Canute VI', style: 'warrior',
+    who: 'King of Denmark from 1182 to 1202, who refused homage to the Emperor and took that of Pomerania. Left much of the ruling to Archbishop Absalon and his own brother Valdemar. Quiet, pious, proud of his crown, and stubborn when a stronger neighbour leans on him.',
+    cities: [['Roskilde', 12.1, 55.6], ['Ribe', 8.8, 55.3], ['Aarhus', 10.2, 56.2], ['Lund', 13.2, 55.7], ['Odense', 10.4, 55.4], ['Viborg', 9.4, 56.5], ['Aalborg', 9.9, 57], ['Schleswig', 9.6, 54.5]],
+    mayors: ['Saxo Grammaticus', 'Gertrude of Bavaria', 'Anders Sunesen', 'Peder Sunesen', 'William of Æbelholt'],
+    generals: ['Absalon', 'Esbern Snare', 'Valdemar of Schleswig', 'Albert of Orlamünde'] },
+  sweden: { era: 'armada', seat: 'sweden', name: 'Kingdom of Sweden', adj: 'Swedish', key: 'swed', leader: 'John III', style: 'merchant',
+    who: 'King of Sweden from 1568 to 1592, who took the crown from his brother Erik. Spent happily on castles and churches, wrote a church service of his own, and married a Polish princess. Learned, moody, fond of splendour, and touchy about his rank.',
+    cities: [['Stockholm', 18.1, 59.3], ['Kalmar', 16.4, 56.7], ['Linköping', 15.6, 58.4], ['Örebro', 15.2, 59.3], ['Reval', 24.7, 59.4], ['Narva', 28.2, 59.4], ['Norrköping', 16.2, 58.6], ['Vadstena', 14.9, 58.4]],
+    mayors: ['Gunilla Bielke', 'Erik Sparre', 'Hogenskild Bielke', 'Willem Boy'],
+    generals: ['Pontus De la Gardie', 'Klas Fleming', 'Karl Horn', 'Gustaf Banér', 'Axel Leijonhufvud'] },
+  denmark2: { era: 'armada', seat: 'denmark', name: 'Kingdom of Denmark', adj: 'Danish', key: 'danish', leader: 'Christian IV', style: 'merchant',
+    who: 'King of Denmark and Norway from 1588 to 1648, a boy when he was crowned. Founded towns, built ships and palaces, and started trading companies, keeping an eye on every workman’s bill. Hearty, restless, loud, and certain he could do any job himself.',
+    cities: [['Copenhagen', 12.6, 55.7], ['Aarhus', 10.2, 56.2], ['Ribe', 8.8, 55.3], ['Malmö', 13, 55.6], ['Aalborg', 9.9, 57], ['Odense', 10.4, 55.4], ['Flensburg', 9.4, 54.8], ['Visby', 18.3, 57.6]],
+    mayors: ['Tycho Brahe', 'Sophie Brahe', 'Niels Kaas', 'Anne Catherine of Brandenburg', 'Christen Friis'],
+    generals: ['Peder Munk', 'Heinrich Rantzau', 'Breide Rantzau', 'Steen Maltesen'] },
+  venice: { era: 'armada', seat: 'venice', name: 'Republic of Venice', adj: 'Venetian', key: 'veneti', leader: 'Pasquale Cicogna', style: 'merchant',
+    who: 'Doge of Venice from 1585 to 1595, in whose time the Rialto bridge was built in stone. Served the Republic on Crete before he was chosen. Modest, devout, dry in speech, and mindful that he speaks for a council of merchants who read the accounts.',
+    cities: [['Venice', 12.3, 45.5], ['Padua', 11.9, 45.4], ['Verona', 11, 45.4], ['Zara', 15.2, 44.1], ['Corfu', 19.9, 39.6], ['Candia', 25.1, 35.3], ['Cattaro', 18.8, 42.4], ['Brescia', 10.2, 45.5]],
+    mayors: ['Paolo Sarpi', 'Veronica Franco', 'Antonio da Ponte', 'Tintoretto', 'Morosina Morosini'],
+    generals: ['Giacomo Foscarini', 'Giulio Savorgnan', 'Filippo Pasqualigo', 'Marcantonio Bragadin', 'Sebastiano Venier'] },
+  morocco: { era: 'armada', seat: 'marrakesh', name: 'Sultanate of Morocco', adj: 'Moroccan', key: 'morocc', leader: 'Ahmad al-Mansur', style: 'warrior',
+    who: 'Sultan of Morocco from 1578 to 1603, who came to the throne on the field of the battle of the three kings. Sent an army across the Sahara for the gold of Timbuktu and wrote to Elizabeth of England about sharing out Spain. Scholarly, secretive, magnificent, and patient in a game with many players.',
+    cities: [['Marrakesh', -8, 31.6], ['Fez', -5, 34], ['Taroudant', -8.9, 30.5], ['Safi', -9.2, 32.3], ['Larache', -6.2, 35.2], ['Salé', -6.8, 34], ['Taza', -4, 34.2], ['Meknes', -5.5, 33.9]],
+    mayors: ['Abd al-Aziz al-Fishtali', 'Lalla Masuda', 'Ahmad ibn al-Qadi', 'Abd el-Ouahed ben Messaoud'],
+    generals: ['Judar Pasha', 'Mahmud ibn Zarqun', 'Mawlay Zaydan', 'Abu Faris'] },
+  russia: { era: 'armada', seat: 'moscow', name: 'Tsardom of Russia', adj: 'Russian', key: 'russ', leader: 'Boris Godunov', style: 'warrior',
+    who: 'Ruled Russia for the gentle Tsar Feodor from the 1580s, and was tsar himself from 1598 to 1605. Rose from a minor family, built forts along every frontier, and sent young men abroad to study. Able, soft-spoken, suspicious, and never quite sure of his seat.',
+    cities: [['Moscow', 37.6, 55.8], ['Novgorod', 31.3, 58.5], ['Pskov', 28.3, 57.8], ['Smolensk', 32, 54.8], ['Tver', 35.9, 56.9], ['Tula', 37.6, 54.2], ['Kaluga', 36.3, 54.5], ['Bryansk', 34.4, 53.2]],
+    mayors: ['Irina Godunova', 'Andrey Shchelkalov', 'Vasily Shchelkalov', 'Fyodor Kon'],
+    generals: ['Dmitry Khvorostinin', 'Fyodor Mstislavsky', 'Ivan Shuisky', 'Peter Basmanov'] },
 };
 // Everyone who fits an era; the mix takes the original trio in place of its dated twins
 const eraNations = e => Object.keys(ROSTER).filter(n => ROSTER[n].era === e || e === 'mix' && !['rome2', 'carthage2', 'macedon2'].includes(n));
@@ -241,9 +297,10 @@ const EUROPE_1 = { w: 22, h: 26, dx: 1.92, dy: 1.17, top: 59.6, left: -10.2, row
   '.phhhmhhpp............', '.pmmhhhhpppp..........', 'pmmhhhhhhpppp..php....', 'hmhhhhhhhhppppphpppppp', 'mhhhhhhhhhhhhhhhhhhppp'] };
 let GEO = EUROPE; // the real map in play
 const MAPS = { random: { n: 'Random land', d: 'A new continent each game' }, europe: { n: 'Real map', d: 'Europe and the Mediterranean, far larger, so sit back for a long game' } };
-const NATIONS = [{ color: '#d8342b', dark: '#8f1712' }, { color: '#7a3fc0', dark: '#46207a' }, { color: '#e08a00', dark: '#8a5200' }]; // who is playing now: slot 0 is the player
+const COLORS = [['#d8342b', '#8f1712'], ['#7a3fc0', '#46207a'], ['#e08a00', '#8a5200'], ['#0b7f83', '#064c50'], ['#2a5fd0', '#16377d'], ['#cf3d94', '#861f5d'], ['#7a4b22', '#472a10'], ['#23202e', '#0d0b14'], ['#6c7410', '#3f4406'], ['#6f7b8c', '#424b58']]; // by seat; the player is always the first
+const NATIONS = []; // who is playing now: slot 0 is the player
 const SCOUTS = []; // travellers and geographers of the time
-const WOMEN = new Set(['Cornelia', 'Livia', 'Hortensia', 'Octavia', 'Fulvia', 'Sophonisba', 'Olympias', 'Cynane', 'Eurydice', 'Aemilia Tertia', 'Busa of Canusium', 'Claudia Quinta', 'Imilce', 'Polycrateia', 'Arsinoe', 'Agathoclea', 'Apollonis', 'Eleanor of Aquitaine', 'Joan of England', 'Adela of Champagne', 'Marie de Champagne', 'Isabella of Hainault', 'Herrad of Landsberg', 'Hildegard of Bingen', 'Beatrice of Burgundy', 'Euphrosyne', 'Margaret of Hungary', 'Sitt al-Sham', 'Ismat ad-Din', 'Elizabeth I', 'Bess of Hardwick', 'Mary Sidney', 'Gabrielle d’Estrées', 'Catherine de Bourbon', 'Teresa of Ávila', 'Isabella Clara Eugenia', 'Ana de Mendoza', 'Safiye Sultan', 'Nurbanu Sultan', 'Ismihan Sultan', 'Anna Jagiellon', 'Krystyna Radziwiłł']);
+const WOMEN = new Set(['Cornelia', 'Livia', 'Hortensia', 'Octavia', 'Fulvia', 'Sophonisba', 'Olympias', 'Cynane', 'Eurydice', 'Aemilia Tertia', 'Busa of Canusium', 'Claudia Quinta', 'Imilce', 'Polycrateia', 'Arsinoe', 'Agathoclea', 'Apollonis', 'Eleanor of Aquitaine', 'Joan of England', 'Adela of Champagne', 'Marie de Champagne', 'Isabella of Hainault', 'Herrad of Landsberg', 'Hildegard of Bingen', 'Beatrice of Burgundy', 'Euphrosyne', 'Margaret of Hungary', 'Sitt al-Sham', 'Ismat ad-Din', 'Elizabeth I', 'Bess of Hardwick', 'Mary Sidney', 'Gabrielle d’Estrées', 'Catherine de Bourbon', 'Teresa of Ávila', 'Isabella Clara Eugenia', 'Ana de Mendoza', 'Safiye Sultan', 'Nurbanu Sultan', 'Ismihan Sultan', 'Anna Jagiellon', 'Krystyna Radziwiłł', 'Laodice', 'Eleanor of England', 'Berenguela of Castile', 'Agnes of Antioch', 'Margaret of France', 'Gertrude of Bavaria', 'Gunilla Bielke', 'Sophie Brahe', 'Anne Catherine of Brandenburg', 'Veronica Franco', 'Morosina Morosini', 'Lalla Masuda', 'Irina Godunova']);
 const nextName = (s, c, kind) => { const l = NATIONS[c][kind], at = kind + c; s.names[at] = (s.names[at] || 0) + 1; return l[(s.names[at] - 1) % l.length]; };
 
 // ---------- basics ----------
@@ -263,15 +320,22 @@ function grid(w, h) { // lay out the hexes for a map of this size; sizes already
 // Seat the nations of a game, and lay out its map. Every game loaded or begun passes through here.
 const CLASSIC = ['rome', 'carthage', 'macedon'];
 function seat(nat = CLASSIC, era = 'mix', map = 'random') {
-  nat.forEach((n, c) => { const { color, dark } = NATIONS[c]; const r = ROSTER[n]; NATIONS[c] = { ...r, id: n, color, dark, cities: r.cities.map(x => x[0]), leader: c ? r.leader : 'You' }; });
+  NATIONS.length = nat.length; nat.forEach((n, c) => { const [color, dark] = COLORS[c], r = ROSTER[n]; NATIONS[c] = { ...r, id: n, color, dark, cities: r.cities.map(x => x[0]), leader: c ? r.leader : 'You' }; });
   SCOUTS.splice(0, SCOUTS.length, ...ERAS[era].scouts); GEO = map === 'europe1' ? EUROPE_1 : EUROPE; if (map.startsWith('europe')) grid(GEO.w, GEO.h); else grid(15, 20);
 }
 seat();
-// Fill in whatever the player left open: rivals from the same era, never two in one place
+// How many rivals there is room for: one nation to a seat, and only so much land to share
+const seatsIn = era => new Set(eraNations(era).map(n => ROSTER[n].seat)).size;
+const mostRivals = (map, era) => Math.min(map === 'europe' ? COLORS.length - 1 : 4, seatsIn(era) - 1), usualRivals = (map, era) => map === 'europe' ? mostRivals(map, era) : 2;
+// Fill in whatever the player left open: rivals from the same era, never two in one place, traders and warriors in turn. On the real map the
+// first two come from among the player's nearest neighbours.
 function lineup(o = {}) {
-  const era = ERAS[o.era] ? o.era : 'mix', pool = eraNations(era), out = [pool.includes(o.nat?.[0]) ? o.nat[0] : pool[0]], free = n => pool.includes(n) && !out.some(x => ROSTER[x].seat === ROSTER[n].seat);
-  for (const c of [1, 2]) { const l = pool.filter(n => free(n) && !(c === 1 && o.nat?.[2] && ROSTER[n].seat === ROSTER[o.nat[2]].seat)), other = ROSTER[c === 1 ? o.nat?.[2] : out[1]]?.style, mix = l.filter(n => ROSTER[n].style !== other), from = mix.length ? mix : l; // one trader and one warrior play evenest
-    out.push(free(o.nat?.[c]) ? o.nat[c] : from[Math.floor(Math.random() * from.length)]); } return out;
+  const era = ERAS[o.era] ? o.era : 'mix', pool = eraNations(era), out = [pool.includes(o.nat?.[0]) ? o.nat[0] : pool[0]], n = Math.max(1, Math.min(mostRivals(o.map, era), o.rivals ?? Math.max(2, (o.nat?.length || 0) - 1)));
+  const wish = (o.nat || []).slice(1, n + 1), seatOf = x => ROSTER[x].seat, clash = (x, l) => l.some(y => y && seatOf(y) === seatOf(x)), ways = x => { const [, a, b] = ROSTER[out[0]].cities[0], [, c, d] = ROSTER[x].cities[0]; return Math.hypot((a - c) * .72, b - d); };
+  for (let c = 1; c <= n; c++) { const w = wish[c - 1]; if (w && pool.includes(w) && !clash(w, out)) { out.push(w); continue; }
+    let l = pool.filter(x => !clash(x, out) && !clash(x, wish.slice(c))); if (!l.length) break; if (o.map === 'europe' && c < 3) l = l.sort((a, b) => ways(a) - ways(b)).slice(0, 4);
+    const rest = [...out.slice(1), ...wish.slice(c).filter(Boolean)], war = rest.filter(x => ROSTER[x].style === 'warrior').length * 2 - rest.length, mix = l.filter(x => !war || (ROSTER[x].style === 'warrior') === war < 0), from = mix.length ? mix : l; // an even mix of the two plays evenest
+    out.push(from[Math.floor(Math.random() * from.length)]); } return out;
 }
 const within = (i, r) => { // every hex within r steps, worked out when first asked for
   const at = NEAR[i] ??= [[i]]; for (let k = at.length; k <= r; k++) { const seen = new Set(at[k - 1]); for (const j of at[k - 1]) for (const n of NB[j]) seen.add(n); at.push([...seen].sort((a, b) => a - b)); } return at[r]; };
@@ -298,10 +362,10 @@ const where = (s, i) => { const c = [...s.cities].sort((a, b) => dist(a.tile, i)
 function newGame(seed, level = 1, last = 70, o = {}) { // o: nat (three roster ids, player first), era, map
   const nat = o.nat || CLASSIC, era = o.era || 'mix', map = o.map || 'random'; seat(nat, era, map);
   // level: 0 gentle, 1 fair, 2 hard; it scales what rivals earn
-  for (let k = 0; ; k++) { const s = map === 'europe' ? tryGame(seed + k * 101, nat) : tryGame(seed + k * 101); if (s) { s.nat = nat; s.era = era; s.map = map; s.level = level; s.last = last; s.rate = last <= 30 ? 2 : 1; return s; } }
+  for (let k = 0; ; k++) { const s = tryGame(seed + k * 101, map === 'europe' ? nat : null, nat.length, era); if (s) { s.nat = nat; s.era = era; s.map = map; s.level = level; s.last = last; s.rate = last <= 30 ? 2 : 1; return s; } }
 }
-function tryGame(seed, real) { // real: the nations to put at their homes on the real map
-  const s = { v: 6, far: real ? 1 : 0, lead: 'ask', seed, turn: 1, next: 1, tiles: [], civs: [], cities: [], armies: [], scouts: [], settlers: [], rel: {}, log: [], cards: [], seen: Array(W * H).fill(0), over: null, names: {}, ask: 'normal', talks: { 1: [], 2: [] } };
+function tryGame(seed, real, count, era) { // real: the nations to put at their homes on the real map
+  const s = { v: 7, far: real ? 1 : 0, lead: 'ask', seed, turn: 1, next: 1, tiles: [], civs: [], cities: [], armies: [], scouts: [], settlers: [], rel: {}, log: [], cards: [], seen: Array(W * H).fill(0), over: null, names: {}, ask: 'normal', talks: Object.fromEntries(Array.from({ length: count - 1 }, (_, c) => [c + 1, []])), tribes: [] };
   const bumps = Array.from({ length: 11 }, () => [1.5 + rnd(s) * (W - 3), 2 + rnd(s) * (H - 4), 2.4 + rnd(s) * 2.2]);
   const rough = Array.from({ length: 9 }, () => [rnd(s) * W, rnd(s) * H, 1.3 + rnd(s) * 1.6]);
   if (real) for (let i = 0; i < W * H; i++) { const z = rnd(s), l = GEO.rows[Y(i)][X(i)]; s.tiles.push({ t: l === '.' ? 'sea' : l === 'd' ? 'desert' : l === 'm' ? 'mountain' : l === 'h' ? (z < .15 ? 'plain' : 'hill') : l === 'f' ? (z < .2 ? 'plain' : 'forest') : z < .14 ? 'forest' : 'plain', r: null, o: -1, imp: 0, hut: 0 }); }
@@ -321,17 +385,17 @@ function tryGame(seed, real) { // real: the nations to put at their homes on the
     for (const j of g) for (const n of NB[j]) if (s.tiles[n].t !== 'sea' && !seen.has(n)) { seen.add(n); g.push(n); }
     if (g.length > main.length) main = g;
   }
-  if (!real && (main.length < 120 || main.length > 215)) return null;
+  if (!real && (main.length < (count > 3 ? 160 : 120) || main.length > 215)) return null;
   let starts; if (real) starts = real.map(n => home(ROSTER[n].cities[0])); else {
   const ok = main.filter(i => s.tiles[i].t === 'plain' && within(i, 2).filter(j => s.tiles[j].t !== 'sea' && s.tiles[j].t !== 'mountain').length >= 13);
   let best = null, bd = 0;
-  for (let k = 0; k < 400 && ok.length > 3; k++) {
-    const a = pick(s, ok), b = pick(s, ok), c = pick(s, ok), d = Math.min(dist(a, b), dist(b, c), dist(a, c));
-    if (d > bd) { bd = d; best = [a, b, c]; }
+  for (let k = 0; k < 400 && ok.length > count; k++) {
+    const l = Array.from({ length: count }, () => pick(s, ok)), d = Math.min(...l.flatMap((a, n) => l.slice(n + 1).map(b => dist(a, b))));
+    if (d > bd) { bd = d; best = l; }
   }
-  if (bd < 7) return null;
+  if (bd < [7, 7, 7, 7, 6, 5][count]) return null;
   best.sort((a, b) => Y(b) - Y(a));
-  starts = [best[0], ...(rnd(s) < .5 ? [best[1], best[2]] : [best[2], best[1]])]; }
+  starts = [best[0], ...(rnd(s) < .5 ? best.slice(1) : best.slice(1).reverse())]; }
   if (real) starts.forEach(i => { s.tiles[i].t = 'plain'; });
   for (const i of main) { const t = s.tiles[i].t, z = rnd(s);
     if (t === 'plain' && z < .1) s.tiles[i].r = z < .06 ? 'grain' : 'horses'; else if (t === 'hill' && z < .24) s.tiles[i].r = z < .14 ? 'iron' : 'gems'; else if (t === 'forest' && z < .06) s.tiles[i].r = 'gems'; else if (t === 'desert' && z < .05) s.tiles[i].r = z < .02 ? 'grain' : 'gems'; }
@@ -346,7 +410,8 @@ function tryGame(seed, real) { // real: the nations to put at their homes on the
     raise(s, c, i, { foot: 3, bow: 1, horse: 0, siege: 0 });
     if (c === 0) for (const [k, j] of NB[i].filter(j => s.tiles[j].t !== 'sea').slice(0, 2).entries()) s.scouts.push({ id: s.next++, civ: 0, name: SCOUTS[k], tile: j, order: { k: 'explore' }, note: 'Looking around' });
   });
-  s.civs[0].goal = 'letters'; for (const c of [1, 2]) s.civs[c].goal = NATIONS[c].style === 'warrior' ? 'bronze' : 'coinage';
+  plant(s, era, real ? 0 : 3);
+  s.civs[0].goal = 'letters'; for (let c = 1; c < count; c++) s.civs[c].goal = NATIONS[c].style === 'warrior' ? 'bronze' : 'coinage';
   s.civs.forEach((_, c) => aim(s, c));
   look(s);
   s.log.push({ turn: 1, who: SCOUTS[0], text: 'Two scouts are out already. Tell us where to look, or leave it to us.', kind: 'info', tile: s.scouts[0]?.tile });
@@ -355,7 +420,8 @@ function tryGame(seed, real) { // real: the nations to put at their homes on the
 // the hex on the real map nearest to a longitude and latitude
 const lonlat = i => [GEO.left + (X(i) + (Y(i) & 1) / 2 + .5) * GEO.dx, GEO.top - (Y(i) + .5) * GEO.dy];
 const miles = (i, [, lon, lat]) => { const [a, b] = lonlat(i); return Math.hypot((a - lon) * .72, b - lat); };
-const home = at => { let best = 0, d = 1e9; for (let i = 0; i < W * H; i++) if (GEO.rows[Y(i)][X(i)] !== '.' && miles(i, at) < d) { d = miles(i, at); best = i; } return best; };
+const HOMES = new Map(), home = at => { const key = GEO.w + ':' + at; if (!HOMES.has(key)) HOMES.set(key, seek(at)); return HOMES.get(key); };
+const seek = at => { let best = 0, d = 1e9; for (let i = 0; i < W * H; i++) if (GEO.rows[Y(i)][X(i)] !== '.' && miles(i, at) < d) { d = miles(i, at); best = i; } return best; };
 // Real places beyond a nation's own list, for realms that outgrow it: ancient name, later name, longitude, latitude
 const PLACES = [['Lutetia', 'Paris', 2.4, 48.9], ['Londinium', 'London', -.1, 51.5], ['Eboracum', 'York', -1.1, 54], ['Deva', 'Chester', -2.9, 53.2], ['Isca', 'Exeter', -3.5, 50.7], ['Eblana', 'Dublin', -6.3, 53.3], ['Luguvalium', 'Carlisle', -2.9, 54.9], ['Lugdunum', 'Lyon', 4.8, 45.8], ['Burdigala', 'Bordeaux', -.6, 44.8], ['Tolosa', 'Toulouse', 1.4, 43.6], ['Narbo', 'Narbonne', 3, 43.2], ['Condate', 'Rennes', -1.7, 48.1], ['Durocortorum', 'Reims', 4, 49.2], ['Cenabum', 'Orléans', 1.9, 47.9], ['Divodurum', 'Metz', 6.2, 49.1], ['Colonia', 'Cologne', 7, 50.9], ['Mogontiacum', 'Mainz', 8.3, 50], ['Argentorate', 'Strasbourg', 7.7, 48.6], ['Vindobona', 'Vienna', 16.4, 48.2], ['Augusta Vindelicorum', 'Augsburg', 10.9, 48.4], ['Turicum', 'Zürich', 8.5, 47.4], ['Aquincum', 'Buda', 19, 47.5], ['Carnuntum', 'Pressburg', 17.1, 48.1], ['Singidunum', 'Belgrade', 20.5, 44.8], ['Sirmium', 'Mitrovica', 19.6, 45], ['Serdica', 'Sofia', 23.3, 42.7], ['Naissus', 'Niš', 21.9, 43.3], ['Salona', 'Split', 16.5, 43.5], ['Tergeste', 'Trieste', 13.8, 45.6], ['Aquileia', 'Venice', 12.3, 45.5], ['Mediolanum', 'Milan', 9.2, 45.5], ['Genua', 'Genoa', 8.9, 44.4], ['Florentia', 'Florence', 11.3, 43.8], ['Bononia', 'Bologna', 11.3, 44.5], ['Ancona', 'Ancona', 13.5, 43.6], ['Neapolis', 'Naples', 14.3, 40.8], ['Barium', 'Bari', 16.9, 41.1], ['Rhegium', 'Reggio', 15.7, 38.1], ['Agrigentum', 'Girgenti', 13.6, 37.3], ['Aleria', 'Bastia', 9.5, 42.4], ['Toletum', 'Toledo', -4, 39.9], ['Hispalis', 'Seville', -6, 37.4], ['Corduba', 'Córdoba', -4.8, 37.9], ['Olisipo', 'Lisbon', -9.1, 38.7], ['Bracara', 'Braga', -8.4, 41.5], ['Emerita', 'Mérida', -6.3, 38.9], ['Caesaraugusta', 'Zaragoza', -.9, 41.7], ['Tarraco', 'Tarragona', 1.2, 41.1], ['Barcino', 'Barcelona', 2.2, 41.4], ['Valentia', 'Valencia', -.4, 39.5], ['Malaca', 'Málaga', -4.4, 36.7], ['Pompaelo', 'Pamplona', -1.6, 42.8], ['Asturica', 'Astorga', -6, 42.5], ['Cirta', 'Constantine', 6.6, 36.4], ['Caesarea', 'Algiers', 3, 36.7], ['Volubilis', 'Fez', -5, 34.1], ['Sala', 'Rabat', -6.8, 34], ['Theveste', 'Tébessa', 8.1, 35.4], ['Oea', 'Tripoli', 13.2, 32.9], ['Thapsus', 'Mahdia', 11, 35.5], ['Capsa', 'Gafsa', 8.8, 34.4], ['Athens', 'Athens', 23.7, 38], ['Sparta', 'Mistra', 22.4, 37.1], ['Larissa', 'Larissa', 22.4, 39.6], ['Dodona', 'Ioannina', 20.8, 39.7], ['Epidamnus', 'Durazzo', 19.5, 41.3], ['Byzantium', 'Constantinople', 29, 41], ['Nicomedia', 'Izmit', 29.9, 40.8], ['Odessus', 'Varna', 27.9, 43.2], ['Tomis', 'Constanța', 28.6, 44.2], ['Olbia', 'Ochakiv', 31.5, 46.6], ['Apulum', 'Alba Iulia', 23.6, 46.1], ['Napoca', 'Cluj', 23.6, 46.8], ['Ancyra', 'Ankara', 32.9, 39.9], ['Iconium', 'Konya', 32.5, 37.9], ['Sinope', 'Sinop', 35.2, 42], ['Tarsus', 'Tarsus', 34.9, 36.9], ['Attalea', 'Antalya', 30.7, 36.9], ['Halicarnassus', 'Bodrum', 27.4, 37], ['Knossos', 'Candia', 25.2, 35.3], ['Salamis', 'Famagusta', 33.9, 35.1], ['Antioch', 'Antioch', 36.2, 36.2], ['Damascus', 'Damascus', 36.3, 33.5], ['Tyre', 'Tyre', 35.2, 33.3], ['Jerusalem', 'Jerusalem', 35.2, 31.8], ['Gaza', 'Gaza', 34.5, 31.5]];
 // Medieval and later towns north and east of the old empires, in their own names whatever the era
@@ -373,9 +439,9 @@ function found(s, c, tile, cap) {
 }
 // Borders start as a few fields around the first houses, and grow by two hexes with every person, up to two steps out
 function claim(s, k) {
-  s.tiles[k.tile].o = k.civ; const near = within(k.tile, 2), want = Math.min(near.length, 1 + 2 * Math.max(1, k.pop)); let n = near.filter(i => s.tiles[i].o === k.civ && !s.cities.some(o => o !== k && o.civ === k.civ && dist(o.tile, i) < dist(k.tile, i))).length;
+  s.tiles[k.tile].o = k.civ; delete s.tiles[k.tile].w; const near = within(k.tile, 2), want = Math.min(near.length, 1 + 2 * Math.max(1, k.pop)); let n = near.filter(i => s.tiles[i].o === k.civ && !s.cities.some(o => o !== k && o.civ === k.civ && dist(o.tile, i) < dist(k.tile, i))).length;
   const good = i => { const y = tileYield(s, k.civ, i); return y.f * 1.1 + y.p + y.g * .8 - (dist(i, k.tile) - 1) * 3; };
-  for (const i of near.filter(i => s.tiles[i].o < 0).sort((a, b) => good(b) - good(a))) { if (n >= want) break; s.tiles[i].o = k.civ; n++; } }
+  for (const i of near.filter(i => s.tiles[i].o < 0 && !s.tiles[i].w).sort((a, b) => good(b) - good(a))) { if (n >= want) break; s.tiles[i].o = k.civ; n++; } }
 function raise(s, c, tile, u) {
   const t = Object.keys(TRAITS), a = { id: s.next++, civ: c, name: nextName(s, c, 'generals'), trait: pick(s, t), tile, ...u, xp: 0, perk: [], order: { k: 'defend' }, stance: 'steady', note: 'Guarding home', want: null };
   s.armies.push(a); return a;
@@ -384,11 +450,15 @@ function look(s) {
   const see = (i, r) => within(i, r).forEach(j => { s.seen[j] = s.turn; });
   s.cities.filter(k => k.civ === 0).forEach(k => see(k.tile, s.far ? 4 : 3)); s.armies.filter(a => a.civ === 0).forEach(a => see(a.tile, s.far ? 3 : 2)); s.scouts.forEach(u => see(u.tile, s.tiles[u.tile].t === 'hill' ? 3 : 2 + (s.far ? 1 : 0))); s.settlers.filter(u => u.civ === 0).forEach(u => see(u.tile, s.far ? 2 : 1));
   s.tiles.forEach((t, i) => { if (t.o === 0) s.seen[i] = s.turn; });
+  for (const x of tribesOf(s)) if (!x.met && s.seen[x.tile] === s.turn) { x.met = 1; if (s.turn > 1) log(s, 0, 'Scouts', `The ${x.who} live ${where(s, x.tile)}, with ${x.men} war bands. Nobody can settle their land while they hold it.`, 'info', x.tile); }
   for (const c of others(s, 0)) if (!s.civs[0].met.includes(c)) {
     const spot = s.tiles.findIndex((t, i) => s.seen[i] === s.turn && (t.o === c || armyAt(s, i, c)));
     if (spot >= 0) { s.civs[0].met.push(c); ask(s, { k: 'meet', civ: c, who: NATIONS[c].leader, role: 'leader', title: `You have met the ${NATIONS[c].name}`, text: `${NATIONS[c].leader} sends greetings ${where(s, spot)}. You can talk whenever you like.`, tile: spot, opts: [{ n: 'Open talks', act: 'talk' }, { n: 'Send polite regards', act: 'ok', note: '+5 trust' }] }); }
   }
 }
+// Merchants and envoys from a nation not too far away find us in time, even when our scouts have missed them
+function callers(s) { if (s.turn < 6) return; const mine = citiesOf(s, 0); for (const c of others(s, 0)) if (!s.civs[0].met.includes(c) && rnd(s) < .16 && citiesOf(s, c).some(k => mine.some(m => dist(m.tile, k.tile) <= (s.far ? 18 : 9)))) { const k = citiesOf(s, c).find(k => k.cap) || citiesOf(s, c)[0]; s.civs[0].met.push(c); if (!s.seen[k.tile]) s.seen[k.tile] = s.turn;
+  ask(s, { k: 'meet', civ: c, who: NATIONS[c].leader, role: 'leader', title: `Envoys from the ${NATIONS[c].name}`, text: `They have found the road to our gates. ${NATIONS[c].leader} rules from ${k.name} and would like to know who we are.`, tile: k.tile, opts: [{ n: 'Open talks', act: 'talk' }, { n: 'Send polite regards', act: 'ok', note: '+5 trust' }] }); return; } }
 const visible = (s, i) => s.seen[i] === s.turn;
 
 // ---------- economy ----------
@@ -404,7 +474,7 @@ const parts = f => f.split('+'), share = (f, x) => parts(f).includes(x) ? 1 / pa
 const mixed = (f, table) => { const l = parts(f).map(x => table[x]), o = Array.isArray(l[0]) ? [] : {}; for (const k in l[0]) o[k] = l.reduce((n, x) => n + x[k], 0) / l.length; return o; };
 function blend(now, f) { const l = parts(now || 'balanced').filter(x => x !== 'balanced'); if (f === 'balanced') return f; return (l.includes(f) ? l.filter(x => x !== f) : [...l, f].slice(-2)).join('+') || 'balanced'; }
 function income(s, k) {
-  const c = k.civ, f = focusOf(s, k), w = mixed(f, { balanced: [1, 1, .7], growth: [2, .7, .4], science: [1.3, .7, .7], war: [.9, 1.8, .4], wealth: [1, .7, 1.8], expand: [1.4, 1.4, .4] }), F = x => share(f, x);
+  const c = k.civ, f = focusOf(s, k), w = mixed(f, { balanced: [1, 1, .7], growth: [2, .7, .4], production: [1.1, 2.2, .4], science: [1.3, .7, .7], war: [.9, 1.8, .4], wealth: [1, .7, 1.8], expand: [1.4, 1.4, .4] }), F = x => share(f, x);
   const spots = within(k.tile, 2).filter(i => i !== k.tile && s.tiles[i].o === c && !(s.cities.some(o => o !== k && o.civ === c && dist(o.tile, i) < dist(k.tile, i)))).map(i => ({ i, y: tileYield(s, c, i) }));
   spots.sort((a, b) => (b.y.f * w[0] + b.y.p * w[1] + b.y.g * w[2]) - (a.y.f * w[0] + a.y.p * w[1] + a.y.g * w[2]));
   if (k.locks.length) spots.sort((a, b) => k.locks.includes(b.i) - k.locks.includes(a.i)); const use = spots.slice(0, k.pop); const o = { f: 2, p: 1.5, g: 1.5, s: 1 + k.pop * .5, use: use.map(u => u.i) };
@@ -412,7 +482,7 @@ function income(s, k) {
   o.g += k.pop * .4 + (has(s, c, 'law') ? k.pop * .5 : 0); const B = b => k.b.includes(b);
   if (B('granary')) o.f += 2; if (pol(s, c, 'commons')) o.f++; if (pol(s, c, 'schools')) o.s++;
   if (B('library')) o.s = (o.s + 2) * 1.25; if (B('academy')) o.s = (o.s + 4) * 1.25; if (B('market')) o.g = (o.g + 2) * 1.25; if (B('workshop')) o.p = (o.p + 2) * 1.25; for (const b of k.b) for (const z in WONDER[b]?.y) o[z] += WONDER[b].y[z];
-  o.s *= 1 + .35 * F('science'); o.g *= 1 + .35 * F('wealth'); o.p *= 1 - .15 * F('science') - .15 * F('wealth') + .15 * F('war'); o.f += F('growth');
+  o.s *= 1 + .35 * F('science'); o.g *= 1 + .35 * F('wealth'); o.p *= 1 - .15 * F('science') - .15 * F('wealth') + .15 * F('war') + .25 * F('production'); o.f += F('growth');
   if (k.charter === 'scholars') o.s *= 1 + k.rep / 2; if (k.charter === 'traders') o.g *= 1 + k.rep / 2;
   if (has(s, c, 'inquiry')) o.s *= 1.2; if (pol(s, c, 'society')) o.s *= 1.2; if (has(s, c, 'banking')) o.g *= 1.25; if (has(s, c, 'steam')) o.p *= 1.3;
   if (k.town) { if (k.town === 'market') o.g *= 1.5; } else for (const w of s.cities) if (w.civ === c && w.town && !w.shock && motherOf(s, w) === k) { o.f += w.town === 'farms' ? 1.5 + w.pop * .4 : .5; if (w.town === 'mines') o.p += 1 + w.pop * .7; o.fed = (o.fed || 0) + 1; }
@@ -433,7 +503,7 @@ function totals(s, c) {
 }
 
 // ---------- mayors: decide what to build and say why ----------
-const cost = (s, k, m) => { const t = TROOP[m]; if (t) return t.c * (k.b.includes('barracks') ? .75 : 1) * (k.charter === 'arsenal' ? 1 - k.rep / 3 : 1); if (m === 'settler') return 26; if (m === 'scout') return 10; return (BUILD[m] || WONDER[m]).c; };
+const cost = (s, k, m) => { const t = TROOP[m]; if (t) return t.c * (k.b.includes('barracks') ? .75 : 1) * (k.charter === 'arsenal' ? 1 - k.rep / 3 : 1); if (m === 'settler') return 26 + (s.far && s.civs.length > 3 ? 3 * Math.max(0, citiesOf(s, k.civ).length - 4) : 0); if (m === 'scout') return 10; return (BUILD[m] || WONDER[m]).c; };
 const MAKE = m => m === 'settler' ? 'Settlers' : m === 'scout' ? 'Scout' : TROOP[m] ? { foot: 'Foot troops', bow: 'Archers', horse: 'Horse troops', siege: 'Siege engines' }[m] : (BUILD[m] || WONDER[m]).n;
 // Everywhere settlers could walk to from here, with the effort it takes. They cannot cross another nation's land in peace, or the sea before Sailing.
 function walk(s, c, from, max = 1e9) {
@@ -441,11 +511,12 @@ function walk(s, c, from, max = 1e9) {
   while (q.size()) { const [d, i] = q.take(); if (d > D.get(i)) continue;
     for (const j of NB[i]) { const t = s.tiles[j]; if ((t.t === 'sea' && !sail) || (t.o >= 0 && t.o !== c && !atWar(s, c, t.o))) continue; const e = d + (s.far && t.t === 'sea' ? 1 : MOVE[t.t]); if (e <= max && e < (D.get(j) ?? 1e9)) { D.set(j, e); q.put(e, j); } } }
   return D; }
-const openLand = (s, c, i, me) => { const t = s.tiles[i]; return t.t !== 'sea' && t.t !== 'mountain' && (t.o < 0 || t.o === c) && !s.cities.some(k => dist(k.tile, i) < 3) && !s.settlers.some(u => u !== me && u.civ === c && u.to != null && dist(u.to, i) < 3); };
+const openLand = (s, c, i, me) => { const t = s.tiles[i]; return t.t !== 'sea' && t.t !== 'mountain' && !t.w && (t.o < 0 || t.o === c) && !s.cities.some(k => dist(k.tile, i) < 3) && !s.settlers.some(u => u !== me && u.civ === c && u.to != null && dist(u.to, i) < 3); };
 function site(s, c, from, me, max) { // the best open place that can actually be reached
   let best = null, bv = -1e9; const want = s.civs[c].site, real = s.real && ROSTER[s.real[c]].cities.filter(p => !s.cities.some(k => k.name === p[0])).map(p => home(p));
-  for (const [i, d] of walk(s, c, from, max)) { if ((c === 0 && !s.seen[i]) || !openLand(s, c, i, me)) continue;
-    let v = -d * (s.far ? .55 : 1.25); within(i, 1).forEach(j => { const y = tileYield(s, c, j); v += y.f + y.p * .9 + y.g * .6; }); if (real?.includes(i)) v += 4; if (want === i) v += 1000;
+  const taken = new Set(s.cities.flatMap(k => within(k.tile, 2)));
+  for (const [i, d] of walk(s, c, from, max)) { if (taken.has(i) || (c === 0 && !s.seen[i]) || !openLand(s, c, i, me)) continue;
+    let v = -d * (s.far ? .55 : 1.25); within(i, 1).forEach(j => { const y = tileYield(s, c, j); v += y.f + y.p * .9 + y.g * .6; }); if (real?.includes(i)) v += 4; if (want === i) v += 1000; if (v > bv && tribesOf(s).some(x => dist(x.tile, i) <= claims(s) && moodOf(x, c) < 50)) v -= 4;
     if (v > bv) { bv = v; best = i; } }
   return best;
 }
@@ -456,16 +527,16 @@ function choose(s, k) {
   const c = k.civ, f = focusOf(s, k), F = x => share(f, x), v = {}, can = b => !k.b.includes(b) && (!BUILD[b].t || has(s, c, BUILD[b].t));
   const mine = armiesOf(s, c), force = mine.reduce((a, u) => a + troops(u), 0) + citiesOf(s, c).reduce((a, x) => a + troops(x.pool), 0), n = citiesOf(s, c).length;
   const danger = s.armies.some(a => atWar(s, c, a.civ) && dist(a.tile, k.tile) <= far(s, 4)), war = others(s, c).some(d => atWar(s, c, d));
-  const w = mixed(f, { balanced: { granary: 6, library: 6, market: 5, barracks: 2, walls: 2, workshop: 6, academy: 7 }, growth: { granary: 12, library: 4, market: 4, barracks: 1, walls: 2, workshop: 4, academy: 4 }, science: { granary: 5, library: 14, market: 4, barracks: 0, walls: 1, workshop: 4, academy: 15 }, war: { granary: 3, library: 2, market: 2, barracks: 10, walls: 5, workshop: 6, academy: 1 }, wealth: { granary: 4, library: 3, market: 14, barracks: 0, walls: 1, workshop: 5, academy: 2 }, expand: { granary: 6, library: 3, market: 3, barracks: 1, walls: 1, workshop: 4, academy: 2 } });
+  const w = mixed(f, { balanced: { granary: 6, library: 6, market: 5, barracks: 2, walls: 2, workshop: 6, academy: 7 }, growth: { granary: 12, library: 4, market: 4, barracks: 1, walls: 2, workshop: 4, academy: 4 }, production: { granary: 6, library: 4, market: 3, barracks: 1, walls: 1, workshop: 16, academy: 4 }, science: { granary: 5, library: 14, market: 4, barracks: 0, walls: 1, workshop: 4, academy: 15 }, war: { granary: 3, library: 2, market: 2, barracks: 10, walls: 5, workshop: 6, academy: 1 }, wealth: { granary: 4, library: 3, market: 14, barracks: 0, walls: 1, workshop: 5, academy: 2 }, expand: { granary: 6, library: 3, market: 3, barracks: 1, walls: 1, workshop: 4, academy: 2 } });
   const paths = s.civs[c].paths, culture = paths.includes('culture'), lean = {}; for (const p of paths) for (const [b, n] of Object.entries({ trade: { market: 8 }, culture: { library: 5, academy: 5 }, peace: { granary: 7 } }[p] || {})) lean[b] = (lean[b] || 0) + n / Math.sqrt(paths.length);
   for (const b in BUILD) if (can(b)) v[b] = w[b] + (lean[b] || 0) + (b === 'walls' && danger ? 14 : 0);
-  if (k.pop >= 3 && !danger && (culture || !citiesOf(s, c).some(x => x !== k && WONDER[x.make]))) for (const b in WONDER) if (wonderOpen(s, c, b) && !citiesOf(s, c).some(x => x !== k && x.make === b)) v[b] = (culture ? (c ? 8 : 16) : !c ? 4 : NATIONS[c].style === 'warrior' ? 1.5 : 2.5) - WONDER[b].c / 100;
+  if (k.pop >= 3 && !danger && (culture || !citiesOf(s, c).some(x => x !== k && WONDER[x.make]))) for (const b in WONDER) if (wonderOpen(s, c, b) && !citiesOf(s, c).some(x => x !== k && x.make === b)) v[b] = (culture ? (c ? 8 : 16) : !c ? 4 : NATIONS[c].style === 'warrior' ? 1.5 : 2.5) + 3 * F('production') - WONDER[b].c / 100;
   const base = war ? 3.5 : 1.7, goal = n * (base + (6 - base) * F('war')) + 3; const poor = s.civs[c].gold < 0;
-  let tw = 2.5 + 5.5 * F('war'); if (war) tw += 3; if (danger) tw += 8; if (force >= goal) tw = 3.5 * F('war'); if (poor) tw = 0;
-  v.foot = tw; const need = mine.find(a => a.want && ['take', 'conquer'].includes(a.order.k))?.want;
+  let tw = 2.5 + 5.5 * F('war'); if (war) tw += 3; if (danger) tw += 8; if (force >= goal) tw = 3.5 * F('war'); if (mine.some(a => a.want && ['drive', 'clear'].includes(a.order.k))) tw = Math.max(tw, 8.5 - citiesOf(s, c).filter(x => x !== k && TROOP[x.make]).length * 2); if (poor) tw = 0;
+  v.foot = tw; const need = mine.find(a => a.want && ['take', 'conquer', 'drive', 'clear'].includes(a.order.k))?.want;
   if (has(s, c, 'riding')) v.horse = tw * (need === 'horse' ? 1.5 : .95) * (.8 + rnd(s) * .4); if (has(s, c, 'siege')) v.siege = tw * (need === 'siege' ? 1.7 : .7);
   const sent = s.settlers.filter(u => u.civ === c).length + s.cities.filter(x => x.civ === c && x.make === 'settler' && x !== k).length;
-  if (k.pop >= 2 && !danger && site(s, c, k.tile, null, 40) != null) v.settler = (F('expand') ? 8 + 8 * F('expand') - sent * 5 : F('war') ? 1 : n < 4 ? 8 - sent * 6 : 2.4 - sent * 3);
+  if (k.pop >= 2 && !danger && site(s, c, k.tile, null, 40) != null) v.settler = (F('expand') ? 8 + 8 * F('expand') - sent * 5 : F('war') ? 1 : n < (s.far ? 6 : 4) ? 8 - sent * 6 : 2.4 - sent * 3);
   v.bow = v.foot * (mine.some(a => a.bow * 3 > troops(a)) ? .7 : 1.15);
   if (c === 0 && !s.scouts.length && !s.cities.some(x => x.make === 'scout')) v.scout = 4;
   k.ideas = Object.keys(v).filter(m => v[m] > 0).sort((a, b) => v[b] - v[a]).slice(0, 4);
@@ -501,6 +572,8 @@ function askBuild(s, k) { if (!k.make || s.cards.some(q => q.k === 'build' && q.
   ask(s, { k: 'build', city: k.id, who: k.mayor, role: 'mayor', title: `What should ${k.name} build next?`, text: `I would start with ${MAKE(k.make).toLowerCase()}. ${k.note}.`, tile: k.tile, opts: [k.make, ...(k.ideas || []).filter(m => m !== k.make)].slice(0, 4).map(m => ({ n: MAKE(m), note: `${WHAT(m)}. ${turnsFor(m)} turn${turnsFor(m) > 1 ? 's' : ''}`, act: 'build', arg: m })) }); }
 
 // ---------- science ----------
+// A realm spread wide is slower to teach: on the real map, every place beyond the fourth adds to what a project costs
+const price = (s, c, t) => TECH[t].c * (s.far && s.v > 6 && s.civs.length > 3 ? 1 + .035 * Math.max(0, citiesOf(s, c).length - 4) : 1);
 const canLearn = (s, c, t) => !has(s, c, t) && TECH[t].need.every(n => has(s, c, n));
 function pathTo(s, c, t) { const out = []; const go = x => { if (has(s, c, x) || out.includes(x)) return; TECH[x].need.forEach(go); out.push(x); }; go(t); return out; }
 function aim(s, c) {
@@ -574,7 +647,7 @@ function take(s, k, c) {
   if (s.civs[0].met.includes(c) || s.civs[0].met.includes(was) || !c || !was) news(s, `${c ? 'The ' + NATIONS[c].name : 'Your army'} took ${k.name}${was ? ' from the ' + NATIONS[was].name : ' from you'}.`, k.tile);
   if (!alive(s, was)) { news(s, `${was ? 'The ' + NATIONS[was].name + ' is' : 'Your realm is'} no more.`); s.armies = s.armies.filter(a => a.civ !== was); s.settlers = s.settlers.filter(a => a.civ !== was); s.cards = s.cards.filter(q => q.civ !== was); for (const d of s.civs.keys()) if (d !== was) Object.assign(rel(s, d, was), { trade: 0, tribute: [], war: false }); }
   if (!alive(s, 0)) s.over = { civ: c, how: 'conquest' };
-  s.civs.forEach((_, d) => { if (!s.over && s.cities.filter(x => x.cap).every(x => x.civ === d)) s.over = { civ: d, how: 'conquest' }; });
+  s.civs.forEach((_, d) => { if (!s.over && s.cities.filter(x => x.cap && x.civ === d).length >= Math.min(capsNeeded(s), s.cities.filter(x => x.cap).length)) s.over = { civ: d, how: 'conquest' }; });
 }
 
 // ---------- generals: turn an objective into moves, and explain themselves ----------
@@ -625,6 +698,10 @@ function runArmy(s, a) {
     const stock = fetchTroops(s, a); if (!s.armies.includes(a)) return;
     say(s, a, `Gathering troops for ${k.name} (chances ${Math.round(p * 20) * 5}%)`, a.note.startsWith('Gathering') ? null : `${thin && p >= need ? `I want at least five companies before we march on ${k.name}` : `${k.name} is too strong for now, about ${Math.round(p * 100)}%`}. I am gathering troops${a.want === 'siege' ? ' and want siege engines' : ''}.`, 'ask'); return;
   }
+  if (o.k === 'clear') { const near = tribesOf(s).filter(x => (c || s.seen[x.tile]) && moodOf(x, c) < 50).map(x => [Math.min(...citiesOf(s, c).map(k => dist(k.tile, x.tile))) - oddsTribe(s, a, x) * 8, x]).filter(([d]) => d <= far(s, 6)).sort((x, y) => x[0] - y[0])[0]; if (near) { if (o.tribe !== near[1].id) a.note = 'Choosing a target'; o.tribe = near[1].id; } else { say(s, a, 'Nobody stands in our way', 'No unfriendly people is left near our towns. I will keep watch until you need me.', 'ask'); a.order = { k: 'defend' }; return; } }
+  if (o.k === 'drive' || o.k === 'clear') { const x = tribe(s, o.tribe); if (!x) { a.order = { k: 'defend' }; return; } const p = oddsTribe(s, a, x), near = dist(a.tile, x.tile) <= 1;
+    if (p >= nerve(a)) { if (near) { fightTribe(s, a, x); return; } const r = route(s, c, a.tile, i => dist(i, x.tile) === 1 && !armyAt(s, i) && !cityAt(s, i)); if (!r) { say(s, a, `No way to reach the ${x.who}`, `I cannot reach the ${x.who} from here.`, 'ask'); return; } say(s, a, `Marching on the ${x.who}`, `Marching on the ${x.who}. I like our chances: ${Math.round(p * 100)}%.`); march(s, a, r); if (s.armies.includes(a) && dist(a.tile, x.tile) <= 1 && steps(s, a) > r.length) fightTribe(s, a, x); return; }
+    a.want = 'foot'; fetchTroops(s, a); if (s.armies.includes(a)) say(s, a, `Gathering troops against the ${x.who} (chances ${Math.round(p * 20) * 5}%)`, a.note.startsWith('Gathering') ? null : `The ${x.who} are too strong for now, about ${Math.round(p * 100)}%. I am gathering troops.`, 'ask'); return; }
   if (o.k === 'raid') {
     if (!alive(s, o.civ)) { a.order = { k: 'defend' }; return; } if (!atWar(s, c, o.civ) && (c || o.wait)) { say(s, a, 'Waiting: raiding means war', `Raiding the ${NATIONS[o.civ].name} means war. Declare it, or give me the order again to strike without warning.`, 'ask'); return; }
     if (troops(a) < 2 || (close && oddsArmy(s, a, close) < .4)) { fetchTroops(s, a); say(s, a, 'Falling back from raiding', 'Too hot out there. Falling back for troops.'); return; }
@@ -665,11 +742,11 @@ function runScout(s, u) {
     within(u.tile, 2).forEach(j => { if (!s.seen[j]) s.seen[j] = s.turn; }); if (s.tiles[u.tile].hut) { hut(s, u); break; } }
   if (tgt == null) { if (!u.done) { u.done = 1; log(s, 0, u.name, `I have seen all I can reach.${has(s, 0, 'sailing') ? '' : ' The rest lies over water.'} I could watch a rival's border instead.`, 'ask', u.tile); } u.note = 'Nothing left to explore on foot'; } else { u.done = 0; u.note = o.dir ? `Exploring ${o.dir}` : 'Exploring'; }
 }
-// Peoples a scout may meet, by period: name, longitude, latitude. On the real map the nearest is met; elsewhere, any of them.
+// Independent peoples, by period: name, longitude, latitude. They hold land of their own on the map, and scouts run into them.
 const PEOPLES = {
-  old: [['Gauls', 2.5, 46.5], ['Belgae', 4, 50.5], ['Britons', -1.5, 52.5], ['Cherusci', 9.5, 52], ['Celtiberians', -2, 41], ['Lusitanians', -7.5, 39.5], ['Numidians', 6, 36], ['Mauri', -5, 34], ['Garamantes', 14, 29], ['Illyrians', 18, 43.5], ['Thracians', 25.5, 42.5], ['Dacians', 24.5, 45.8], ['Scythians', 34, 47], ['Sarmatians', 40, 48], ['Ligurians', 8.5, 44.4], ['Samnites', 14.4, 41.5], ['Galatians', 32.8, 39.9], ['Isaurians', 32.3, 37], ['Nabataeans', 35.5, 30.5], ['Libyans', 23, 32]],
-  cross: [['Cumans', 34, 48], ['Vlachs', 24.5, 45], ['Old Prussians', 20.5, 54.3], ['Lithuanians', 24, 55], ['Pomeranians', 16.5, 54], ['Bedouin', 36, 31], ['Berbers', 3, 35], ['Turkmens', 32, 38.5], ['Albanians', 20, 41.3], ['Basques', -2, 43]],
-  armada: [['Crimean Tatars', 34.5, 45.5], ['Zaporozhian Cossacks', 35, 47.8], ['Don Cossacks', 40, 47.5], ['Nogais', 38, 46], ['Uskoks', 14.9, 45], ['Kabyles', 4.5, 36.5], ['Bedouin', 36, 31], ['Celali rebels', 33, 39], ['Hajduks', 22, 44.5], ['Border Reivers', -2.8, 55.2], ['Maniots', 22.4, 36.8]] };
+  old: [['Arverni', 3, 45.7], ['Aedui', 4.3, 47], ['Belgae', 4, 50.5], ['Veneti of Armorica', -2.8, 47.8], ['Aquitani', -.3, 43.9], ['Helvetii', 7.4, 46.9], ['Volcae', 2, 43.4], ['Britons', -1.5, 52], ['Brigantes', -2, 54.2], ['Silures', -3.3, 51.8], ['Caledonians', -4, 57], ['Hiberni', -8, 53], ['Frisii', 5.8, 53.1], ['Cherusci', 9.5, 52], ['Chatti', 9, 50.6], ['Suebi', 12.5, 52.5], ['Boii', 14.4, 49.8], ['Vandals', 17.5, 51.5], ['Gutones', 19, 54], ['Aestii', 21.5, 55.3], ['Venedi', 24, 53], ['Cimbri', 9.3, 56.6], ['Suiones', 17, 59], ['Celtiberians', -2, 41], ['Lusitanians', -7.5, 39.7], ['Cantabri', -4.2, 43], ['Vascones', -1.7, 42.6], ['Turdetani', -5.6, 37.5], ['Iberians', -.7, 38.8], ['Mauri', -5, 34.2], ['Masaesyli', .2, 35.4], ['Gaetuli', 3.5, 33.8], ['Garamantes', 14, 29.8], ['Nasamones', 19, 30.6], ['Marmaridae', 25, 31.3], ['Corsi', 9.1, 42.2], ['Sardinians', 8.9, 40], ['Sicels', 14.5, 37.5], ['Etruscans', 11.3, 43.2], ['Samnites', 14.6, 41.6], ['Lucanians', 16, 40.3], ['Ligurians', 8.5, 44.6], ['Raeti', 11, 46.8], ['Illyrians', 18.5, 43], ['Dalmatae', 16.6, 43.9], ['Pannonii', 17.5, 46], ['Dardani', 21, 42.6], ['Epirotes', 20.5, 39.6], ['Aetolians', 21.5, 38.5], ['Spartans', 22.4, 37.1], ['Cretans', 25, 35.2], ['Thracians', 25.5, 42.4], ['Getae', 27.5, 44], ['Dacians', 23.5, 45.8], ['Bastarnae', 28, 48], ['Scythians', 33.5, 47], ['Roxolani', 36, 48.5], ['Tauri', 34.2, 45], ['Phrygians', 30.5, 39], ['Galatians', 32.8, 39.9], ['Isaurians', 32.3, 37.3], ['Cappadocians', 35.4, 38.7], ['Lycians', 29.8, 36.7], ['Cypriots', 33.2, 35], ['Judaeans', 35.1, 31.8], ['Nabataeans', 35.5, 30.5]],
+  cross: [['Irish', -8, 53.2], ['Welsh', -3.8, 52.4], ['Scots', -4, 56.5], ['Bretons', -3, 48.2], ['Basques', -2, 43], ['Aragonese', -.5, 41.9], ['Portuguese', -8.2, 40.3], ['Andalusians', -4.6, 37.7], ['Zenata', -1, 34.6], ['Masmuda', -7.8, 31.6], ['Sanhaja', 2.6, 36], ['Banu Hilal', 9, 34.6], ['Banu Sulaym', 17, 31], ['Sardinians', 9, 40], ['Corsicans', 9.1, 42.2], ['Sicilians', 14, 37.5], ['Apulians', 16.5, 41], ['Tuscans', 11.2, 43.5], ['Lombards', 9.6, 45.3], ['Provençals', 5.6, 43.8], ['Frisians', 6, 53.1], ['Obotrites', 11.6, 53.7], ['Sorbs', 14.3, 51.4], ['Bohemians', 14.6, 50], ['Poles', 19, 52], ['Pomeranians', 16.5, 54], ['Old Prussians', 20.5, 54.2], ['Lithuanians', 24, 55], ['Yotvingians', 23, 53.7], ['Curonians', 21.8, 56.8], ['Livonians', 24.7, 57.4], ['Estonians', 26, 58.7], ['Geats', 13.5, 58.2], ['Swedes', 17, 59.3], ['Danes', 9.4, 56.2], ['Magyars', 19.5, 47.2], ['Croats', 16.2, 45.3], ['Serbs', 20.8, 43.4], ['Vlachs', 24.5, 45], ['Bulgarians', 25.5, 43], ['Albanians', 20, 41.3], ['Maniots', 22.4, 36.9], ['Cretans', 25, 35.2], ['Galicians of Halych', 24.7, 49.2], ['Volhynians', 25.3, 50.8], ['Polochans', 28.8, 55.4], ['Severians', 32.5, 51.7], ['Black Hats', 30.8, 49.5], ['Brodniks', 29, 47], ['Cumans', 34, 48], ['Turkmens', 32, 38.5], ['Armenians of Cilicia', 35.4, 37.2], ['Cypriots', 33.2, 35], ['Bedouin', 36, 31], ['Nubians', 32.5, 29.4], ['Lawata', 25, 31.2]],
+  armada: [['Irish', -8, 53.3], ['Border Reivers', -2.8, 55.2], ['Highland Scots', -4.8, 57], ['Bretons', -3, 48.2], ['Basques', -2, 43], ['Gascons', .3, 43.9], ['Moriscos', -3, 37.1], ['Riffians', -4, 35], ['Kabyles', 4.5, 36.5], ['Chaouia', 6.6, 35.4], ['Banu Hilal', 9, 34.3], ['Awlad Sulayman', 16.5, 31], ['Awlad Ali', 26.5, 31.2], ['Berbers of the Atlas', -6.5, 31.8], ['Corsicans', 9.1, 42.2], ['Sardinians', 9, 40], ['Sicilians', 14, 37.5], ['Tuscans', 11.2, 43.4], ['Neapolitans', 14.8, 40.9], ['Genoese', 8.9, 44.5], ['Swiss', 8, 46.8], ['Tyroleans', 11.4, 47.1], ['Frisians', 6, 53.1], ['Dutch', 5, 52.2], ['Hessians', 9, 50.7], ['Bavarians', 11.6, 48.4], ['Saxons', 13.2, 51.2], ['Bohemians', 14.6, 50], ['Silesians', 17, 51], ['Danes', 9.4, 56.2], ['Swedes', 15, 58.6], ['Finns', 23, 60], ['Livonians', 25, 57.3], ['Samogitians', 22.4, 55.7], ['Muscovites', 36, 55.5], ['Hungarians', 18.6, 47], ['Croats', 16.2, 45.5], ['Uskoks', 14.9, 45], ['Hajduks', 21.6, 44.5], ['Montenegrins', 19.2, 42.6], ['Himariotes', 20, 40.1], ['Maniots', 22.4, 36.9], ['Sfakians', 24.2, 35.2], ['Bulgarians', 25.5, 43], ['Wallachians', 25.5, 44.7], ['Transylvanians', 24, 46.4], ['Moldavians', 27.4, 47.1], ['Zaporozhian Cossacks', 34.5, 47.9], ['Crimean Tatars', 34.3, 45.4], ['Nogais', 32, 46.8], ['Severians', 33, 51.5], ['Yörüks', 30.8, 38], ['Celali rebels', 33, 39.4], ['Turkmens', 34, 37.4], ['Cypriots', 33.2, 35], ['Druze', 35.8, 33.7], ['Bedouin', 35.5, 30.8]] };
 const peopleAt = (s, i) => { const l = PEOPLES[s.era] || PEOPLES.old; return s.map.startsWith('europe') ? [...l].sort((a, b) => miles(i, [a[1], a[2]]) - miles(i, [b[1], b[2]]))[0][0] : pick(s, l)[0]; };
 // What scouts run into: some good, some bad, most a gamble. Never the same kind twice within four meetings. "miss" is what happens if the card is ignored.
 const MEET = {
@@ -702,11 +779,53 @@ function meetEnd(s, q, o) {
 }
 // Raiders strike a few turns after they were provoked. They are not an army on the map: troops nearby or walls turn them back.
 function runRaids(s) {
-  for (const x of (s.raids || []).filter(x => x.at <= s.turn)) { const k = city(s, x.city); if (!k || k.civ) continue; const a = armiesOf(s, 0).find(a => dist(a.tile, k.tile) <= far(s, 2));
-    if (a || k.b.includes('walls')) { s.civs[0].gold += 10; log(s, 0, a ? 'Gen. ' + a.name : k.mayor, `The ${x.who} came for ${k.name}, and ${a ? 'we drove them off' : 'the walls held'}. They left 10 gold's worth behind.`, 'good', k.tile); if (a) a.xp += .5; continue; }
-    const g = Math.floor(Math.min(40, s.civs[0].gold * .35)), burnt = within(k.tile, 2).find(i => s.tiles[i].o === 0 && s.tiles[i].imp); s.civs[0].gold -= g; k.hp = Math.max(20, k.hp - 25); k.shock = Math.max(k.shock, 1); if (burnt != null) s.tiles[burnt].imp = 0; log(s, 0, k.mayor, `The ${x.who} raided ${k.name}. They took ${g} gold${burnt != null ? ' and burned what we had built on the land' : ''}.`, 'bad', k.tile); }
+  for (const x of (s.raids || []).filter(x => x.at <= s.turn)) { const k = city(s, x.city); if (!k || (k.civ && !x.tribe)) continue; const c = k.civ, y = x.tribe && tribe(s, x.tribe), a = armiesOf(s, c).find(a => dist(a.tile, k.tile) <= far(s, 2) && troops(a) >= (x.men || 0) * .6), walls = k.b.includes('walls'), stood = y && troops(k.pool) >= x.men * .5; if (y) sour(y, c, 12);
+    if (a || walls || stood) { if (y) y.men = Math.max(2, y.men - 1); if (c) continue; s.civs[0].gold += 10; log(s, 0, a ? 'Gen. ' + a.name : k.mayor, `The ${x.who} came for ${k.name}, and ${a ? 'we drove them off' : walls ? 'the walls held' : 'the garrison held'}. They left 10 gold's worth behind.`, 'good', k.tile); if (a) a.xp += .5; continue; }
+    if (y && k.town && k.pop < 2 && !k.cap && citiesOf(s, c).length > 1 && rnd(s) < .45) { raze(s, k); log(s, c, k.mayor, `The ${x.who} burned ${k.name} to the ground. Nobody was there to defend it.`, 'bad', k.tile); continue; }
+    const g = Math.floor(Math.min(40, s.civs[c].gold * .35)), burnt = within(k.tile, 2).find(i => s.tiles[i].o === c && s.tiles[i].imp); s.civs[c].gold -= g; k.hp = Math.max(20, k.hp - 25); k.shock = Math.max(k.shock, 1); const fled = y && k.pop > 1; if (fled) k.pop--; if (burnt != null) s.tiles[burnt].imp = 0; log(s, c, k.mayor, `The ${x.who} raided ${k.name}. They took ${g} gold${fled ? ' and drove one person away' : ''}${burnt != null ? ' and burned what we had built on the land' : ''}.`, 'bad', k.tile); }
   s.raids = (s.raids || []).filter(x => x.at > s.turn);
 }
+
+// ---------- independent peoples ----------
+// They are not in the race to win. Each holds the ground around one village, and nobody can settle there until they are won over or beaten.
+// They keep a separate mood for every nation: founding a town close by sours it, gifts and envoys mend it, and an angry people raids.
+const tribesOf = s => s.tribes || [], tribe = (s, id) => tribesOf(s).find(x => x.id === id), tribeAt = (s, i) => tribesOf(s).find(x => x.tile === i);
+const claims = s => far(s, 4), moodOf = (x, c) => x.mood[c] || 0, sour = (x, c, n) => { x.mood[c] = Math.max(-100, Math.min(100, moodOf(x, c) + n)); };
+const feels = n => n >= 50 ? 'They count us as friends' : n >= 15 ? 'They are friendly' : n > -10 ? 'They keep to themselves' : n > -40 ? 'They resent us' : 'They hate us';
+function plant(s, era, few) { // few: how many to scatter over a made-up land; on the real map, everyone lives where they did
+  const list = PEOPLES[era] || PEOPLES.old, near = s.far ? 6 : 3, put = (who, i) => { const x = { id: s.next++, who, tile: i, men: 2 + Math.floor(rnd(s) * 4), mood: {}, met: 0 }; x.base = x.men; s.tribes.push(x); within(i, s.far ? 2 : 1).forEach(j => { if (s.tiles[j].o < 0) s.tiles[j].w = x.id; }); s.tiles[i].hut = 0; };
+  const open = i => ['plain', 'hill', 'forest', 'desert'].includes(s.tiles[i].t) && s.cities.every(k => dist(k.tile, i) >= near) && s.tribes.every(x => dist(x.tile, i) >= near) && !s.seen[i];
+  if (few) { const names = [...list].sort(() => rnd(s) - .5), l = s.tiles.map((_, i) => i).filter(i => open(i) && NB[i].filter(j => s.tiles[j].t !== 'sea').length > 3); for (let n = 0; n < few; n++) { const ok = l.filter(open); if (ok.length) put(names[n][0], pick(s, ok)); } return; }
+  const land = s.tiles.map((_, i) => i).filter(i => s.tiles[i].t !== 'sea'); for (const [who, lon, lat] of list) { const i = land.map(i => [miles(i, [who, lon, lat]), i]).filter(([d, i]) => d < 1.7 && open(i)).sort((a, b) => a[0] - b[0])[0]; if (i) put(who, i[1]); }
+}
+const tribePower = (s, x) => (x.men + .5) * (1 + s.turn * s.rate * .012) * ({ hill: 1.3, forest: 1.15 }[s.tiles[x.tile].t] || 1);
+const oddsTribe = (s, a, x) => chance(power(s, a, x.tile, 'army'), tribePower(s, x));
+function gone(s, x) { s.tribes = s.tribes.filter(y => y !== x); s.tiles.forEach(t => { if (t.w === x.id) delete t.w; }); s.raids = (s.raids || []).filter(r => r.tribe !== x.id); s.cards = s.cards.filter(q => q.tribe !== x.id); }
+function joins(s, c, x, beaten) { // the village becomes a town of nation c
+  gone(s, x); if (s.cities.some(k => dist(k.tile, x.tile) < 2)) return null; const k = found(s, c, x.tile); k.pop = beaten ? 2 : 3; k.shock = beaten ? 3 : 0; claim(s, k); settleIn(s, k); return k; }
+function fightTribe(s, a, x) {
+  const win = rnd(s) < oddsTribe(s, a, x), me = a.civ === 0, close = 1 - Math.abs(oddsTribe(s, a, x) - .5) * 1.4; for (const y of tribesOf(s)) if (y !== x && dist(y.tile, x.tile) <= far(s, 6)) sour(y, a.civ, -8);
+  if (win) { lose(s, a, troops(a) * (.08 + rnd(s) * .2) * close); a.xp = Math.min(5, a.xp + .5); if (a.order.k !== 'clear') a.order = { k: 'defend' }; s.civs[a.civ].gold += 12 + x.men * 3; const k = joins(s, a.civ, x, 1); if (troops(a) > 0) a.tile = x.tile; else kill(s, a);
+    if (me) log(s, 0, 'Gen. ' + a.name, `We beat the ${x.who}${k ? `. ${k.name} is now a town of ours` : ''}, and took ${12 + x.men * 3} gold.`, 'good', x.tile); else if (s.seen[x.tile] && s.civs[0].met.includes(a.civ)) news(s, `The ${NATIONS[a.civ].name} conquered the ${x.who}.`, x.tile); return; }
+  lose(s, a, Math.max(1, troops(a) * (.35 + rnd(s) * .3))); x.men = Math.max(2, x.men - 1 - Math.floor(rnd(s) * 2)); sour(x, a.civ, -60); if (me) log(s, 0, 'Gen. ' + a.name, `The ${x.who} threw us back. ${troops(a) > 0 ? troops(a) + ' companies left.' : 'The army is gone.'}`, 'bad', x.tile); if (troops(a) <= 0) kill(s, a); }
+const giftCost = x => 10 + x.men * 3, joinCost = x => 15 + x.men * 2;
+function courtTribe(s, c, id, how) { // the peaceful ways: gift, envoys, or asking them to join
+  const x = tribe(s, id), v = s.civs[c]; if (!x) return false;
+  if (how === 'gift') { if (v.gold < giftCost(x)) return false; v.gold -= giftCost(x); sour(x, c, 25); return true; } if (how === 'envoy') { if (v.inf < 10) return false; v.inf -= 10; sour(x, c, 20); return true; }
+  if (how === 'join') { if (moodOf(x, c) < 50 || v.inf < joinCost(x)) return false; v.inf -= joinCost(x); const k = joins(s, c, x); if (k && c === 0) news(s, `The ${x.who} have joined us, and ${k.name} is now one of our towns.`, k.tile); else if (k && s.seen[k.tile] && s.civs[0].met.includes(c)) news(s, `The ${x.who} have joined the ${NATIONS[c].name}.`, k.tile); return true; } return false; }
+function trespass(s, c, k) { // a new town so close to a village has to be paid for, or defended
+  const x = tribesOf(s).filter(x => dist(x.tile, k.tile) <= claims(s)).sort((a, b) => dist(a.tile, k.tile) - dist(b.tile, k.tile))[0]; if (!x) return; if (moodOf(x, c) >= 50) { sour(x, c, -15); return; } const n = giftCost(x), v = s.civs[c]; sour(x, c, -15);
+  if (c) { if (v.gold >= n && rnd(s) < .5) { v.gold -= n; sour(x, c, 25); } else sour(x, c, -25); return; }
+  const opts = [{ n: 'Refuse', note: 'They will not forget it. Expect raids', act: 'refuse' }]; if (v.inf >= 10) opts.unshift({ n: 'Send envoys', note: '−10 influence, and tempers cool', act: 'envoy' }); if (v.gold >= n) opts.unshift({ n: `Pay ${n} gold for it`, note: 'They will leave the town in peace for now', act: 'gift' });
+  ask(s, { k: 'claim', tribe: x.id, city: k.id, who: `The ${x.who}`, role: 'council', title: `The ${x.who} say this land is theirs`, text: `${k.name} stands close to their village, and ${x.men} war bands are watching it.`, tile: k.tile, miss: v.auto && opts[0].act === 'gift' && v.gold >= n * 1.5 ? 0 : opts.length - 1, opts }); }
+function raidOn(s, x, k) { const at = s.turn + 3; (s.raids ??= []).push({ at, who: x.who, tribe: x.id, men: Math.ceil(x.men * .7), city: k.id, tile: NB[k.tile].find(j => s.tiles[j].t !== 'sea') ?? k.tile });
+  log(s, k.civ, k.mayor, `The ${x.who} are gathering to raid ${k.name} in 3 turns. An army close by, a garrison or walls would stop them.`, 'bad', k.tile); }
+function raze(s, k) { s.tiles.forEach((t, i) => { if (t.o === k.civ && dist(i, k.tile) <= 2 && !s.cities.some(o => o !== k && o.civ === k.civ && dist(o.tile, i) <= 2)) t.o = -1; }); s.cities = s.cities.filter(o => o !== k); s.cards = s.cards.filter(q => q.city !== k.id); }
+function runTribes(s) {
+  for (const x of tribesOf(s)) { if (s.turn % 6 === 0 && x.men < x.base + s.turn * s.rate / 25) x.men++;
+    for (const c in x.mood) { const m = x.mood[c]; if (Math.abs(m) > .5) x.mood[c] -= Math.sign(m) * .5; if (m > -20 || !alive(s, +c) || (s.raids || []).some(r => r.tribe === x.id)) continue;
+      const k = citiesOf(s, +c).filter(k => dist(k.tile, x.tile) <= claims(s) + 1).sort((a, b) => dist(a.tile, x.tile) - dist(b.tile, x.tile))[0]; if (k && rnd(s) < .1 + Math.min(.1, -m / 600)) raidOn(s, x, k); } } }
+
 function runSettler(s, u) {
   const bad = i => i == null || !openLand(s, u.civ, i, u), turns = d => Math.max(1, Math.ceil(d / pace));  const pace = s.far ? 5 : 2;
   if (u.home) { const k = citiesOf(s, u.civ).sort((a, b) => dist(a.tile, u.tile) - dist(b.tile, u.tile))[0]; if (!k) return; if (k.tile === u.tile) { s.settlers = s.settlers.filter(x => x !== u); k.pop++; claim(s, k); log(s, u.civ, 'Settlers', u.why || `We have settled back into ${k.name}, as you asked.`, u.why ? 'bad' : 'info', k.tile); return; } u.to = k.tile; }
@@ -719,7 +838,7 @@ function runSettler(s, u) {
   const p = route(s, u.civ, u.tile, i => i === u.to); if (!p) { log(s, u.civ, 'Settlers', `We cannot get to that place${has(s, u.civ, 'sailing') ? '' : ' without Sailing'}. We will look for another.`, 'ask', u.tile); u.to = null; u.pin = 0; if (u.home) { s.settlers = s.settlers.filter(x => x !== u); const k = citiesOf(s, u.civ)[0]; if (k) k.pop++; } return; }
   let m = pace; for (const i of p) { if (s.armies.some(a => a.tile === i && atWar(s, a.civ, u.civ))) break; u.tile = i; m -= s.far && s.tiles[i].t === 'sea' ? 1 : MOVE[s.tiles[i].t]; if (m <= 0) break; }
   u.eta = turns(p.slice(p.indexOf(u.tile) + 1).reduce((n, i) => n + MOVE[s.tiles[i].t], 0));
-  if (u.tile === u.to && !u.home) { s.settlers = s.settlers.filter(x => x !== u); if (s.civs[u.civ].site === u.to) s.civs[u.civ].site = null; const k = found(s, u.civ, u.to); log(s, u.civ, k.mayor, `${k.name} is founded. ${TOWN[k.town].why}`, 'good', k.tile); }
+  if (u.tile === u.to && !u.home) { s.settlers = s.settlers.filter(x => x !== u); if (s.civs[u.civ].site === u.to) s.civs[u.civ].site = null; const k = found(s, u.civ, u.to); trespass(s, u.civ, k); log(s, u.civ, k.mayor, `${k.name} is founded. ${TOWN[k.town].why}`, 'good', k.tile); }
 }
 
 // ---------- what a place becomes ----------
@@ -729,7 +848,7 @@ function pulls(s, k) { // [character, strength, reason]
   const c = k.civ, o = [], land = within(k.tile, 1).filter(i => i !== k.tile), y = land.reduce((a, i) => { const t = tileYield(s, c, i); return { f: a.f + t.f, p: a.p + t.p, g: a.g + t.g }; }, { f: 0, p: 0, g: 0 });
   const rivals = s.cities.filter(x => x.civ !== c && dist(x.tile, k.tile) <= far(s, 5)), pacts = others(s, c).filter(d => rel(s, c, d).trade).length, war = others(s, c).some(d => atWar(s, c, d)), coast = land.some(i => s.tiles[i].t === 'sea'), gems = land.some(i => s.tiles[i].r === 'gems'), f = focusOf(s, k);
   const add = (key, n, why) => { if (n > .04) o.push([key, n, why]); };
-  if (k.town) { add('farms', y.f * .075, 'good farmland'); add('mines', y.p * .2, 'timber, stone and ore nearby'); add('market', coast ? .45 : 0, 'a harbour'); add('market', gems ? .6 : 0, 'gems in the hills'); add('market', pacts * .3, 'foreign merchants'); add('market', !coast && s.cities.filter(x => x.civ === c && x !== k && dist(x.tile, k.tile) <= far(s, 4)).length > 1 ? .4 : 0, 'roads between our cities');
+  if (k.town) { add('farms', y.f * .075, 'good farmland'); add('mines', y.p * .2, 'timber, stone and ore nearby'); add('mines', .4 * share(f, 'production'), 'a realm that wants timber and ore'); add('market', coast ? .45 : 0, 'a harbour'); add('market', gems ? .6 : 0, 'gems in the hills'); add('market', pacts * .3, 'foreign merchants'); add('market', !coast && s.cities.filter(x => x.civ === c && x !== k && dist(x.tile, k.tile) <= far(s, 4)).length > 1 ? .4 : 0, 'roads between our cities');
     add('fort', rivals.length ? .5 : 0, `${rivals.length ? rivals[0].name : ''} just over the border`); add('fort', war && rivals.length ? .6 : 0, 'war close by'); add('fort', k.hp < 100 ? 1.4 : 0, 'an attack it lived through'); return o; }
   const B = b => k.b.includes(b); add('scholars', B('library') ? 1 : 0, 'its library'); add('scholars', B('academy') ? 1.5 : 0, 'its academy'); add('scholars', B('greatlib') ? 1.2 : 0, 'the Great Library'); add('scholars', .9 * share(f, 'science'), 'a mayor who favours learning'); add('scholars', pol(s, c, 'schools') ? .3 : 0, 'temple schools');
   add('arsenal', B('barracks') ? .6 : 0, 'its barracks'); add('arsenal', Math.min(.8, (k.drill || 0) * .15), 'troops raised here'); add('arsenal', .7 * share(f, 'war'), 'a mayor preparing for war'); add('arsenal', land.some(i => ['iron', 'horses'].includes(s.tiles[i].r)) ? .35 : 0, 'iron or horses nearby'); add('arsenal', rivals.length ? .2 : 0, 'a border close by'); add('arsenal', k.hp < 100 ? .8 : 0, 'an attack it lived through');
@@ -801,10 +920,13 @@ const earns = (s, c) => { const t = totals(s, c); return Math.max(0, t.g + t.tra
 // A nation may pursue several ambitions at once. Each has its own countdown, and the first to run out wins.
 const closest = (s, c) => { const v = s.civs[c]; return v.paths.filter(p => v.held[p] > 0).sort((a, b) => pathHold(s, a) - v.held[a] - pathHold(s, b) + v.held[b])[0]; };
 const chasing = (s, c) => !!closest(s, c), toGo = (s, c, p) => pathHold(s, p) - (s.civs[c].held[p] || 0);
+const most = n => n <= 2 ? n : Math.ceil(n * .55); // with many rivals, more than half of them is enough
+const goldShare = n => Math.round(50 * Math.sqrt(3 / Math.max(3, n))); // half the world's gold among three nations, less among more
+const capsNeeded = s => { const n = s.civs.length; return n <= 3 ? n : Math.floor(n / 2) + 1; }; // with more than three nations, more than half the capitals
 function pathParts(s, c, p) { // what a path asks for, and how far along nation c is
   const o = others(s, c), short = s.last <= 30, wars = o.filter(d => atWar(s, c, d)).length, quiet = { n: 'Wars', have: wars, need: 0, ok: !wars };
-  if (p === 'lead') { const low = Math.floor(Math.min(...o.map(d => rel(s, c, d).trust))); return [{ n: 'Lowest trust among rivals', have: low, need: short ? 40 : 60, ok: low >= (short ? 40 : 60) }, { n: 'Influence in hand', have: Math.floor(s.civs[c].inf), need: 40, ok: s.civs[c].inf >= 40 }, quiet]; }
-  if (p === 'trade') { const n = o.filter(d => rel(s, c, d).trade).length, all = [c, ...o].reduce((x, d) => x + earns(s, d), 0), share = Math.floor(earns(s, c) / (all || 1) * 100); return [{ n: 'Trade pacts', have: n, need: o.length, ok: n === o.length }, { n: 'Share of the world\'s gold', have: share, need: 50, ok: share >= 50, unit: '%' }]; }
+  if (p === 'lead') { const bar = short ? 40 : 60, need = most(o.length), have = o.filter(d => rel(s, c, d).trust >= bar).length; return [{ n: `Rivals who trust us (${bar} or more)`, have, need, ok: have >= need }, { n: 'Influence in hand', have: Math.floor(s.civs[c].inf), need: 40, ok: s.civs[c].inf >= 40 }, quiet]; }
+  if (p === 'trade') { const n = o.filter(d => rel(s, c, d).trade).length, all = [c, ...o].reduce((x, d) => x + earns(s, d), 0), share = Math.floor(earns(s, c) / (all || 1) * 100); const pacts = most(o.length), part = goldShare(o.length + 1); return [{ n: 'Trade pacts', have: n, need: pacts, ok: n >= pacts }, { n: 'Share of the world\'s gold', have: share, need: part, ok: share >= part, unit: '%' }]; }
   if (p === 'culture') { const n = wonders(s, c).length, best = Math.max(1, ...o.map(d => s.civs[d].cul)), need = Math.ceil(best * 1.75), have = Math.floor(s.civs[c].cul); return [{ n: 'Wonders', have: n, need: short ? 3 : 4, ok: n >= (short ? 3 : 4) }, { n: 'Culture', have, need, ok: have >= need }]; }
   const next = Math.max(1, ...o.map(d => people(s, d))), need = Math.ceil(next * 1.25), have = people(s, c); return [{ n: 'People', have, need, ok: have >= need }, quiet]; }
 const pathOk = (s, c, p) => !(c && p === 'lead') && s.turn >= pathOpens(s) && others(s, c).length > 0 && pathParts(s, c, p).every(x => x.ok);
@@ -815,31 +937,35 @@ function runPaths(s) {
       if (!pathOk(s, c, q)) { if (was >= 2 && known) news(s, `${who} ${c ? 'has' : 'have'} slipped on the way to winning ${p.win}. The count starts again.`); v.held[q] = 0; continue; }
       v.held[q] = was + 1; const left = toGo(s, c, q); if (left <= 0) { s.over = { civ: c, how: q }; return; }
       if (known && (left === 3 || (!was && !(v.said[q] > s.turn - 6)))) { v.said[q] = s.turn; s.log.unshift({ turn: s.turn, who: 'News', text: `${who} will win ${p.win} in ${left} turns${c ? ' unless someone stops them' : ' if you can keep it up'}.`, kind: c ? 'bad' : 'good' });
-        if (c && !was) { const pact = q === 'trade' && rel(s, 0, c).trade; ask(s, { k: 'threat', civ: c, who: 'The council', role: 'council', title: `The ${NATIONS[c].name} is close to winning`, text: `They will win ${p.win} in ${left} turns. ${pact ? 'They need a pact with every nation, so ending ours would stop them.' : q === 'culture' ? 'Taking a city with a wonder would stop them, and so would a greater culture of our own.' : 'A war or a stronger rival would stop them.'}`, opts: [...(pact ? [{ n: 'End our trade pact', act: 'unpact', note: 'Their trust falls' }] : []), { n: 'Leave it for now', act: 'ok' }] }); } }
+        if (c && !was) { const pact = q === 'trade' && rel(s, 0, c).trade; ask(s, { k: 'threat', civ: c, who: 'The council', role: 'council', title: `The ${NATIONS[c].name} is close to winning`, text: `They will win ${p.win} in ${left} turns. ${pact ? 'Their win rests on trade pacts, so ending ours would hurt it.' : q === 'culture' ? 'Taking a city with a wonder would stop them, and so would a greater culture of our own.' : 'A war or a stronger rival would stop them.'}`, opts: [...(pact ? [{ n: 'End our trade pact', act: 'unpact', note: 'Their trust falls' }] : []), { n: 'Leave it for now', act: 'ok' }] }); } }
       if (q === 'lead') others(s, c).forEach(d => { rel(s, c, d).trust -= .8; }); } } // being led makes everyone a little uneasy
   // small towns drift toward a neighbour with a far greater culture, unless troops are standing there
   for (const k of [...s.cities]) { if (!k.town || k.pop > 4 || armyAt(s, k.tile, k.civ) || citiesOf(s, k.civ).length < 3) continue; const o = k.civ, to = others(s, o).filter(c => !atWar(s, c, o) && s.civs[c].cul > s.civs[o].cul * 1.75 + 25 && citiesOf(s, c).some(x => !x.town && dist(x.tile, k.tile) <= far(s, 5))).sort((a, b) => s.civs[b].cul - s.civs[a].cul)[0];
     if (to != null && rnd(s) < .05) { cede(s, k, to); rel(s, o, to).trust -= 8; if (!o || !to || s.civs[0].met.includes(to) || s.civs[0].met.includes(o)) news(s, `${k.name} admires ${to ? 'the ' + NATIONS[to].name : 'your culture'} so much that it has joined ${to ? 'them' : 'you'}${o ? '' : ', leaving us'}.`, k.tile); } } }
 const endPact = (s, a, b) => { const r = rel(s, a, b); if (!r.trade) return false; r.trade = 0; r.trust = Math.max(-100, r.trust - 12); return true; };
 
+const capsOf = (s, c) => Math.max(1, s.cities.filter(k => k.cap && k.civ === c).length); // a nation busy holding other capitals starts fewer wars, and draws more
 function rivalMind(s, c) {
   for (const k of citiesOf(s, c)) if (k.town && k.pop >= 2 && s.civs[c].gold > cityCost(s, c) + 5) charterTown(s, k);
   if (others(s, c).some(d => atWar(s, c, d)) && s.civs[c].inf >= 30 && s.civs[c].rally <= s.turn) { s.civs[c].inf -= 20; s.civs[c].rally = s.turn + 6; }
   const v = s.civs[c], warlike = NATIONS[c].style === 'warrior', my = forceOf(s, c), wars = others(s, c).filter(d => atWar(s, c, d));
-  v.directive = wars.length ? 'war' : citiesOf(s, c).length < 4 && s.turn < 35 ? 'expand' : warlike ? (s.turn % 16 < 8 ? 'war' : 'balanced') : (s.turn % 16 < 8 ? 'science' : 'wealth');
+  v.directive = wars.length ? 'war' : citiesOf(s, c).length < (s.far ? 6 : 4) && s.turn < (s.far ? 50 : 35) ? 'expand' : warlike ? (s.turn % 16 < 8 ? 'war' : 'balanced') : (s.turn % 16 < 8 ? 'science' : 'wealth');
   if (!v.paths.length && !warlike && s.turn >= pathOpens(s) - 6) setPath(s, rnd(s) < .5 ? 'trade' : 'culture', c);
   for (const d of others(s, c)) { const r = rel(s, c, d), near = Math.min(...citiesOf(s, c).flatMap(a => citiesOf(s, d).map(b => dist(a.tile, b.tile)))), ratio = my / (forceOf(s, d) + 1);
     if (r.war) { if (d && s.turn - r.since > 14 && rnd(s) < .12) { r.war = false; r.truce = s.turn + 12; news(s, `The ${NATIONS[c].name} and the ${NATIONS[d].name} made peace.`); }
       if (d === 0 && s.turn - r.since > 7 && worth(s, c, { k: 'peace' }, 'both') > 12 && !s.cards.some(q => q.civ === c) && rnd(s) < .4) offer(s, c, { give: [], get: [], both: [{ k: 'peace' }] }, 'Enough of this. Shall we call it a draw?'); continue; }
-    const eager = (warlike ? .11 : .025) * (r.trust < -10 ? 2 : r.trust > 25 ? .15 : 1) * (r.trade ? .35 : 1) * (chasing(s, d) && r.trust < 40 ? 2.5 : 1); if (r.trade && chasing(s, d) && s.civs[d].held.trade > 0 && r.trust < 40 && rnd(s) < .1) { endPact(s, c, d); if (!d || s.civs[0].met.includes(c)) news(s, `The ${NATIONS[c].name} ended its trade pact with ${d ? 'the ' + NATIONS[d].name : 'you'}, fearing so much gold in one place.`); }
+    const eager = (wars.length > 1 ? 0 : Math.min(1, 3.5 / (s.civs.length - 1))) * (s.civs.length > 3 ? [.7, 1.2, 1.7][s.level] * (capsOf(s, d) > 2 ? 2.5 : 1) / capsOf(s, c) : 1) * (warlike ? .11 : .025) * (r.trust < -10 ? 2 : r.trust > 25 ? .15 : 1) * (r.trade ? .35 : 1) * (chasing(s, d) && r.trust < 40 ? 2.5 : 1); if (r.trade && chasing(s, d) && s.civs[d].held.trade > 0 && r.trust < 40 && rnd(s) < .1) { endPact(s, c, d); if (!d || s.civs[0].met.includes(c)) news(s, `The ${NATIONS[c].name} ended its trade pact with ${d ? 'the ' + NATIONS[d].name : 'you'}, fearing so much gold in one place.`); }
     if (d && !warlike && !r.trade && r.trust > -10 && rnd(s) < .05) { r.trade = 1; if (s.civs[0].met.includes(c) && s.civs[0].met.includes(d)) news(s, `The ${NATIONS[c].name} and the ${NATIONS[d].name} signed a trade pact.`); }
     if (s.turn > 16 && r.truce < s.turn && near <= (s.far ? 26 : 9) && ratio > (warlike ? 1.15 : 1.6) && rnd(s) < eager && (d || s.civs[0].met.includes(c))) { declare(s, c, d); continue; }
-    if (d === 0 && s.civs[0].met.includes(c) && s.turn % 7 === c && !s.cards.some(q => q.civ === c)) { const w = wares(s, c); let tb = null, line = '';
+    if (d === 0 && s.civs[0].met.includes(c) && s.turn % Math.max(7, s.civs.length) === c && !s.cards.some(q => q.civ === c)) { const w = wares(s, c); let tb = null, line = '';
       if (!warlike && !r.trade) { tb = { give: [], get: [], both: [{ k: 'trade' }] }; line = 'Our merchants already know the road to your gates. Shall we make it official?'; }
       else if (warlike && ratio > 1.5 && s.civs[0].gold >= 20) { tb = { give: [{ k: 'gold', n: 20 }], get: [], both: [] }; line = 'My army is bored and your purse looks heavy. Help me with one and I will forget the other.'; }
       else { const a = w.give.find(i => i.k === 'tech'), b = w.get.find(i => i.k === 'tech'); if (a && b) { tb = { give: [a], get: [b], both: [] }; line = `You know ${TECH[a.id].n}. We know ${TECH[b.id].n}. Neither of us need stay ignorant.`; } }
       if (tb && (appraise(s, c, tb).ok)) offer(s, c, tb, line); } }
-  for (const a of armiesOf(s, c)) { const foe = wars.sort((x, y) => forceOf(s, x) - forceOf(s, y))[0]; const guard = armiesOf(s, c).length > 1 && armiesOf(s, c)[0] === a; a.order = foe != null && !guard ? { k: 'conquer', civ: foe } : { k: 'defend' }; a.stance = 'steady'; }
+  const wild = tribesOf(s).map(x => [Math.min(...citiesOf(s, c).map(k => dist(k.tile, x.tile))), x]).filter(([d]) => d <= far(s, 5)).sort((a, b) => a[0] - b[0])[0]?.[1]; // they, too, have peoples in their way
+  const hungry = citiesOf(s, c).length < far(s, 4) - 1 && s.turn > 10;
+  if (wild && hungry && !warlike && v.inf >= joinCost(wild) + 10 && rnd(s) < .08) { wild.mood[c] = Math.max(50, moodOf(wild, c)); v.inf -= 10; courtTribe(s, c, wild.id, 'join'); }
+  for (const a of armiesOf(s, c)) { const foe = wars.sort((x, y) => forceOf(s, x) - forceOf(s, y))[0]; const guard = armiesOf(s, c).length > 1 && armiesOf(s, c)[0] === a; a.order = foe != null && !guard ? { k: 'conquer', civ: foe } : !wars.length && wild && tribe(s, wild.id) && (warlike || moodOf(wild, c) < -20) && hungry && oddsTribe(s, a, wild) > .6 ? { k: 'drive', tribe: wild.id } : { k: 'defend' }; a.stance = 'steady'; }
   if (v.gold > 60) { const k = citiesOf(s, c).filter(k => k.make)[0]; if (k) { k.prod += 15; v.gold -= 35; } }
 }
 function offer(s, c, tb, line) { ask(s, { k: 'offer', civ: c, tb, who: NATIONS[c].leader, role: 'leader', title: `${NATIONS[c].leader} has a proposal`, text: line, opts: [{ n: 'Agree', act: 'deal' }, { n: 'Talk it over', act: 'talk' }, { n: 'Decline', act: 'no' }] }); }
@@ -847,13 +973,17 @@ function offer(s, c, tb, line) { ask(s, { k: 'offer', civ: c, tb, who: NATIONS[c
 // ---------- the player's commands ----------
 function answer(s, id, n) {
   const q = s.cards.find(x => x.id === id); if (!q) return null; const o = q.opts[n]; s.cards = s.cards.filter(x => x !== q); const a = q.army && s.armies.find(x => x.id === q.army), k = q.city && city(s, q.city);
-  if (o.act === 'policy') s.civs[0].policy.push(o.arg); if (o.act === 'goal') setGoal(s, o.arg); if (o.act === 'go' && a) a.order.go = 1; if (o.act === 'build' && k && !k.town) { k.make = o.arg; k.note = 'You chose this yourself'; } if (o.act === 'perk' && a) a.perk.push(o.arg); if (o.act === 'leave') settle(s, q); if (o.act === 'path') setPath(s, o.arg); if (o.act === 'unpact') endPact(s, 0, q.civ); if (o.act === 'call') s.over = { civ: o.arg, how: 'called' };
+  if (o.act === 'policy') s.civs[0].policy.push(o.arg); if (o.act === 'goal') setGoal(s, o.arg); if (o.act === 'go' && a) a.order.go = 1; if (o.act === 'build' && k && !k.town) { k.make = o.arg; k.note = 'You chose this yourself'; } if (o.act === 'perk' && a) a.perk.push(o.arg); if (o.act === 'leave') settle(s, q); if (o.act === 'path') setPath(s, o.arg); if (o.act === 'unpact') endPact(s, 0, q.civ); if (['gift', 'envoy'].includes(o.act)) courtTribe(s, 0, q.tribe, o.act); if (o.act === 'refuse') { const x = tribe(s, q.tribe); if (x) sour(x, 0, -30); } if (o.act === 'call') s.over = { civ: o.arg, how: 'called' };
   if (q.k === 'meet') rel(s, 0, q.civ).trust += 5; if (q.k === 'hut') { if (q.kind) meetEnd(s, q, o); else meetEnd(s, { ...q, people: 'locals' }, o.act === 'gold' ? { ...o, g: 30 } : o); }
   if (o.act === 'deal') { const tb = legal(s, q.civ, q.tb); if (JSON.stringify(tb) === JSON.stringify(q.tb)) seal(s, q.civ, tb); else { log(s, 0, q.who, 'Things have changed since I offered. Let us talk again.', 'info'); } } if (o.act === 'no') rel(s, 0, q.civ).trust -= NATIONS[q.civ].style === 'warrior' ? 4 : 2;
   return { act: o.act, card: q };
 }
 const setGoal = (s, t) => { s.civs[0].goal = t; aim(s, 0); };
 function setFocus(s, k, f) { k.focus = f; const keep = k.make && k.prod > cost(s, k, k.make) * .5; if (!keep) choose(s, k); }
+// Envoys work on the nearest people while the realm wants to grow, or whenever the council is steering
+function frontier(s) {
+  const v = s.civs[0]; if (!(v.auto || share(v.directive, 'expand')) || v.paths.includes('lead')) return; const mine = citiesOf(s, 0), x = tribesOf(s).filter(x => x.met && mine.some(k => dist(k.tile, x.tile) <= far(s, 5))).sort((a, b) => moodOf(b, 0) - moodOf(a, 0) || Math.min(...mine.map(k => dist(k.tile, a.tile))) - Math.min(...mine.map(k => dist(k.tile, b.tile))))[0]; if (!x) return;
+  if (moodOf(x, 0) >= 50) { if (v.inf >= joinCost(x) + 5) courtTribe(s, 0, x.id, 'join'); } else if (v.inf >= 20 && courtTribe(s, 0, x.id, 'envoy') && moodOf(x, 0) >= 50) log(s, 0, 'Envoys', `The ${x.who} count us as friends now. For ${joinCost(x)} influence they would join us.`, 'good', x.tile); }
 // With no order from you, the council steers: grow, arm to match the neighbours, then learn. Choices you leave waiting get made after a while.
 function steward(s) {
   const v = s.civs[0]; if (!v.auto || !citiesOf(s, 0).length) return; const foes = others(s, 0).filter(d => v.met.includes(d)), war = foes.some(d => atWar(s, 0, d)), t = s.turn * s.rate, strong = Math.max(0, ...foes.map(d => forceOf(s, d)));
@@ -875,6 +1005,7 @@ function migrate(g) { // saves from the first version still open
     g.civs.forEach(v => { v.paths = v.path ? [v.path] : []; v.held = v.path ? { [v.path]: v.held || 0 } : {}; v.said = {}; delete v.path; });
     g.cities.forEach(k => { k.lean = { [k.town || k.charter || 'none']: 20 }; k.rep = k.charter ? 1 : 0; k.spot = spotOf(k.name); }); g.cards = g.cards.filter(q => !['charter', 'town'].includes(q.k));
     g.armies.forEach(a => { if (!a.civ && ['take', 'conquer', 'raid'].includes(a.order.k)) a.order.wait = 1; }); }
+  if (g.v === 6) { g.v = 7; g.tribes = []; seat(g.nat, g.era, g.map); plant(g, g.era, g.map.startsWith('europe') ? 0 : 3); } // peoples settle where the player has not been yet
   return g; }
 // Games begun with the first, made-up names are carried over to real ones, including in cards, reports and talks
 function realNames(g) {
@@ -889,10 +1020,10 @@ const score = (s, c) => Math.round(citiesOf(s, c).reduce((a, k) => a + 4 + (k.fi
 
 // With an ambition that needs friends, envoys go out on their own to whoever trusts us least
 function envoys(s) { const lead = s.civs[0].paths.includes('lead'), d = others(s, 0).filter(d => s.civs[0].met.includes(d) && !atWar(s, 0, d) && rel(s, 0, d).trust < (lead ? 72 : 45) && !(s.turn - rel(s, 0, d).envoy < 5)).sort((a, b) => rel(s, 0, a).trust - rel(s, 0, b).trust)[0];
-  if (d != null && s.civs[0].inf >= (lead && others(s, 0).every(x => rel(s, 0, x).trust >= 60) ? 58 : 20) && goodwill(s, d)) log(s, 0, 'Envoys', `We visited ${NATIONS[d].leader} with gifts, for 15 influence.`, 'info'); }
+  if (d != null && s.civs[0].inf >= (lead && pathParts(s, 0, 'lead')[0].ok ? 58 : 20) && goodwill(s, d)) log(s, 0, 'Envoys', `We visited ${NATIONS[d].leader} with gifts, for 15 influence.`, 'info'); }
 
 function endTurn(s) {
-  if (s.over) return s; s.hist = [...s.log, ...(s.hist || [])].slice(0, 200); s.log = []; for (const q of s.cards.filter(q => q.k === 'battle')) settle(s, q); if (s.over) return s; steward(s);
+  if (s.over) return s; s.hist = [...s.log, ...(s.hist || [])].slice(0, 200); s.log = []; for (const q of s.cards.filter(q => q.k === 'battle')) settle(s, q); if (s.over) return s; steward(s); frontier(s);
   for (const q of s.cards.filter(q => q.k === 'offer')) s.cards = s.cards.filter(x => x !== q); for (const q of s.cards.filter(q => q.miss != null)) answer(s, q.id, q.miss); s.cards = s.cards.filter(q => ['policy', 'perk', 'path'].includes(q.k));
   for (let c = 0; c < s.civs.length; c++) { if (!alive(s, c)) continue; if (c) rivalMind(s, c);
     for (const a of armiesOf(s, c)) if (s.armies.includes(a) && !s.over) runArmy(s, a); if (s.over) return s;
@@ -900,9 +1031,10 @@ function endTurn(s) {
     for (const a of armiesOf(s, c)) { const b = s.armies.find(x => x !== a && x.civ === c && x.tile === a.tile); if (b && s.armies.includes(a)) { for (const t in TROOP) a[t] += b[t]; a.xp = Math.max(a.xp, b.xp); kill(s, b); log(s, c, 'Gen. ' + a.name, `${b.name}'s army has joined mine.`, 'info', a.tile); } }
     if (!c && s.civs[0].paths.some(p => ['lead', 'trade'].includes(p))) envoys(s); const t = totals(s, c), v = s.civs[c]; for (const k of citiesOf(s, c)) runCity(s, k); muster(s, c);
     const ease = c ? [.8, 1, 1.2][s.level] : 1; v.gold += t.net > 0 ? t.net * ease : t.net; if (v.gold < 0) { const a = armiesOf(s, c).sort((x, y) => troops(y) - troops(x))[0]; if (a && troops(a) > 1) { lose(s, a, 1); log(s, c, 'Treasury', 'We could not pay everyone. Some troops went home.', 'bad'); } v.gold = 0; }
-    v.sci += t.s * .65 * ease * s.rate; v.inf += infGain(s, c); if (!v.now) aim(s, c); while (v.now && v.sci >= TECH[v.now].c && !s.over) { v.sci -= TECH[v.now].c; learn(s, c, v.now); } if (s.over) return s; }
+    v.sci += t.s * .65 * ease * (c ? 1 - .015 * Math.max(0, s.civs.length - 3) : 1) * s.rate; // many rivals each learn a little slower, or one of them would always be early
+     v.inf += infGain(s, c); if (!v.now) aim(s, c); while (v.now && v.sci >= price(s, c, v.now) && !s.over) { v.sci -= price(s, c, v.now); learn(s, c, v.now); } if (s.over) return s; }
   for (const key in s.rel) { const r = s.rel[key]; if (r.trade && r.trust < 60) r.trust += .7; r.sway = (r.sway || 0) * .8; r.tribute = r.tribute.filter(t => t.until > s.turn); }
-  runRaids(s); s.turn++; look(s); runPaths(s); if (s.over) return s;
+  runTribes(s); runRaids(s); s.turn++; look(s); callers(s); runPaths(s); if (s.over) return s;
   if (!s.civs[0].paths.length && !s.askedPath && s.ask !== 'rare' && s.turn >= pathOpens(s) - 8 && s.civs[0].met.length) { s.askedPath = 1; ask(s, { k: 'path', who: 'The council', role: 'council', title: 'What should the realm strive for?', text: 'Pick one peaceful way to win, or several. Everyone will lean toward them, sharing their effort. You can change this in Court, and research or conquest still win too.', multi: 1, opts: Object.entries(PATH).map(([a, x]) => ({ n: x.n, note: x.d, act: 'path', arg: a })) }); }
   const enemy = others(s, 0).filter(d => atWar(s, 0, d)); if (!enemy.length && s.civs[0].gold > 90 && s.turn % 6 === 0 && s.ask !== 'rare') { const k = citiesOf(s, 0).filter(k => k.make && !TROOP[k.make]).sort((a, b) => rushCost(s, b) - rushCost(s, a))[0]; if (k) ask(s, { k: 'spend', city: k.id, who: k.mayor, role: 'mayor', title: `Pay to finish in ${k.name}?`, text: `The treasury is full. ${rushCost(s, k)} gold would finish our ${MAKE(k.make).toLowerCase()} at once.`, tile: k.tile, opts: [{ n: `Pay ${rushCost(s, k)} gold`, act: 'rush' }, { n: 'Keep saving', act: 'ok' }] }); }
   if (s.turn > 18 && s.turn < s.last - 4 && s.turn % 10 === 0 && !s.over) { const r = others(s, 0), top = Math.max(1, ...r.map(c => score(s, c))), force = Math.max(1, ...r.map(c => forceOf(s, c))), me = score(s, 0), lead = r.sort((a, b) => score(s, b) - score(s, a))[0];
@@ -915,16 +1047,16 @@ function command(s, o) {
   const said = [], mine = citiesOf(s, 0); if (!o || typeof o !== 'object') return said;
   const find = (l, n, f) => l.find(x => f(x).toLowerCase() === String(n || '').toLowerCase()) || l.find(x => n && f(x).toLowerCase().includes(String(n).toLowerCase())); const nat = n => { const i = NATIONS.findIndex((x, c) => c && (x.name === n || x.adj === n || String(n || '').toLowerCase().includes(x.key))); return i > 0 && s.civs[0].met.includes(i) && alive(s, i) ? i : null; };
   if (o.do === 'mayors' && typeof o.focus === 'string' && parts(o.focus).slice(0, 2).every(x => FOCUS[x])) { o.focus = parts(o.focus).slice(0, 2).join('+'); if (o.city) { const k = find(mine, o.city, x => x.name) || find(mine, o.city, x => x.mayor); if (k) { setFocus(s, k, o.focus); said.push(`${k.mayor}, ${k.name}: ${focusName(o.focus).toLowerCase()} first`); } } else { setDirective(s, o.focus, true); said.push(`All mayors: ${focusName(o.focus).toLowerCase()} first`); } }
-  if (o.do === 'general') { const l = o.name ? [find(armiesOf(s, 0), o.name, x => x.name)].filter(Boolean) : armiesOf(s, 0), st = ['careful', 'steady', 'bold'].includes(o.stance) ? o.stance : null; for (const a of l) { let g = null, t = ''; if (o.order === 'take') { const k = s.cities.find(k => k.civ && s.seen[k.tile] && k.name.toLowerCase() === String(o.target || '').toLowerCase()); if (k) { g = { k: 'take', city: k.id }; t = `take ${k.name}`; } } if (['conquer', 'raid'].includes(o.order)) { const c = nat(o.target); if (c) { g = { k: o.order, civ: c }; t = `${o.order} the ${NATIONS[c].name}`; } } if (o.order === 'defend') { g = { k: 'defend' }; t = 'defend the realm'; } if (o.order === 'hold') { const k = find(mine, o.target, x => x.name); g = { k: 'hold', tile: k ? k.tile : a.tile }; t = k ? `hold ${k.name}` : 'hold position'; }
+  if (o.do === 'general') { const l = o.name ? [find(armiesOf(s, 0), o.name, x => x.name)].filter(Boolean) : armiesOf(s, 0), st = ['careful', 'steady', 'bold'].includes(o.stance) ? o.stance : null; for (const a of l) { let g = null, t = ''; if (o.order === 'take') { const k = s.cities.find(k => k.civ && s.seen[k.tile] && k.name.toLowerCase() === String(o.target || '').toLowerCase()); const x = !k && tribesOf(s).find(x => s.seen[x.tile] && x.who.toLowerCase() === String(o.target || '').toLowerCase()); if (k) { g = { k: 'take', city: k.id }; t = `take ${k.name}`; } else if (x) { g = { k: 'drive', tribe: x.id }; t = `beat the ${x.who}`; } } if (o.order === 'clear') { g = { k: 'clear' }; t = 'clear the way for settlers'; } if (['conquer', 'raid'].includes(o.order)) { const c = nat(o.target); if (c) { g = { k: o.order, civ: c }; t = `${o.order} the ${NATIONS[c].name}`; } } if (o.order === 'defend') { g = { k: 'defend' }; t = 'defend the realm'; } if (o.order === 'hold') { const k = find(mine, o.target, x => x.name); g = { k: 'hold', tile: k ? k.tile : a.tile }; t = k ? `hold ${k.name}` : 'hold position'; }
       if (g) { setOrder(s, a, g, st); said.push(`Gen. ${a.name}: ${t}${st ? ', ' + st : ''}`); } else if (st && !o.order) { a.stance = st; said.push(`Gen. ${a.name}: be ${st}`); } } }
   if (o.do === 'scouts') { const l = o.name ? [find(s.scouts, o.name, x => x.name)].filter(Boolean) : s.scouts; for (const u of l) { const c = o.watch && nat(o.watch); u.done = 0; if (c) { u.order = { k: 'watch', civ: c }; said.push(`${u.name}: watch the ${NATIONS[c].name}`); } else { u.order = { k: 'explore', dir: DIRS[o.dir] ? o.dir : null }; said.push(`${u.name}: explore${DIRS[o.dir] ? ' ' + o.dir : ''}`); } } }
   if (o.do === 'research') { const t = Object.keys(TECH).find(t => t === o.goal || TECH[t].n.toLowerCase() === String(o.goal || '').toLowerCase()); if (t && !has(s, 0, t)) { setGoal(s, t); said.push(`Scholars: work toward ${TECH[t].n}`); } } return said;
 }
 function parseLocal(s, text) { // works without the AI: one order per clause
-  const out = []; for (const raw of text.toLowerCase().split(/[.;\n]|, (?=(?:tell|send|and|gen|general|mayor|scout|all|have|research|learn|scholar)s?\b)|\band (?=(?:tell|send|gen|mayor|scout|have|research|learn|scholar))/)) { const q = (raw || '').trim(); if (!q) continue; const hit = (l, f) => l.find(x => f(x).toLowerCase().split(' ').some(w => w.length > 2 && new RegExp('\\b' + w + '\\b').test(q))), dir = Object.keys(DIRS).find(d => q.includes(d)), nat = NATIONS.findIndex((n, i) => i && q.includes(n.key)), focus = [['science', /scien|research|learn|librar|scholar/], ['war', /\bwar\b|troop|soldier|militar|army|arm\b/], ['wealth', /gold|money|wealth|trade|market/], ['growth', /grow|food|people/], ['expand', /expand|settl|new cit/], ['balanced', /balanc/]].find(([, r]) => r.test(q))?.[0];
-    const g = hit(armiesOf(s, 0), x => x.name), u = hit(s.scouts, x => x.name), st = /bold|risk|aggress/.test(q) ? 'bold' : /careful|cautio|safe/.test(q) ? 'careful' : null, tc = s.cities.find(k => k.civ && s.seen[k.tile] && q.includes(k.name.toLowerCase())), mc = citiesOf(s, 0).find(k => q.includes(k.name.toLowerCase())), tech = Object.keys(TECH).find(t => q.includes(TECH[t].n.toLowerCase()));
+  const out = []; for (const raw of text.toLowerCase().split(/[.;\n]|, (?=(?:tell|send|and|gen|general|mayor|scout|all|have|research|learn|scholar)s?\b)|\band (?=(?:tell|send|gen|mayor|scout|have|research|learn|scholar))/)) { const q = (raw || '').trim(); if (!q) continue; const hit = (l, f) => l.find(x => f(x).toLowerCase().split(' ').some(w => w.length > 2 && new RegExp('\\b' + w + '\\b').test(q))), dir = Object.keys(DIRS).find(d => q.includes(d)), nat = NATIONS.findIndex((n, i) => i && q.includes(n.key)), focus = [['science', /scien|research|learn|librar|scholar/], ['war', /\bwar\b|troop|soldier|militar|army|arm\b/], ['wealth', /gold|money|wealth|trade|market/], ['growth', /grow|food|people/], ['expand', /expand|settl|new cit/], ['production', /produc|industr|workshop|mine\b|mines|build/], ['balanced', /balanc/]].find(([, r]) => r.test(q))?.[0];
+    const g = hit(armiesOf(s, 0), x => x.name), u = hit(s.scouts, x => x.name), st = /bold|risk|aggress/.test(q) ? 'bold' : /careful|cautio|safe/.test(q) ? 'careful' : null, tc = s.cities.find(k => k.civ && s.seen[k.tile] && q.includes(k.name.toLowerCase())) || tribesOf(s).map(x => ({ name: x.who, tile: x.tile })).find(x => s.seen[x.tile] && q.includes(x.name.toLowerCase())), mc = citiesOf(s, 0).find(k => q.includes(k.name.toLowerCase())), tech = Object.keys(TECH).find(t => q.includes(TECH[t].n.toLowerCase()));
     if (/scout|explor/.test(q) || u) { out.push({ do: 'scouts', name: u?.name, dir, watch: /watch|spy|border/.test(q) && nat > 0 ? NATIONS[nat].name : null }); continue; }
-    if (g || /general|army|armies|attack|conquer|raid|defend|capture/.test(q) && !/mayor/.test(q)) { out.push({ do: 'general', name: g?.name, stance: st, order: /raid|pillage/.test(q) && nat > 0 ? 'raid' : tc ? 'take' : /hold|guard|stay/.test(q) && mc ? 'hold' : /defend|protect|home/.test(q) ? 'defend' : nat > 0 ? 'conquer' : null, target: /raid|pillage/.test(q) && nat > 0 ? NATIONS[nat].name : tc ? tc.name : mc && /hold|guard|stay/.test(q) ? mc.name : nat > 0 ? NATIONS[nat].name : null }); continue; }
+    if (g || /general|army|armies|attack|conquer|raid|defend|capture/.test(q) && !/mayor/.test(q)) { out.push({ do: 'general', name: g?.name, stance: st, order: /raid|pillage/.test(q) && nat > 0 ? 'raid' : /clear the way/.test(q) ? 'clear' : tc ? 'take' : /hold|guard|stay/.test(q) && mc ? 'hold' : /defend|protect|home/.test(q) ? 'defend' : nat > 0 ? 'conquer' : null, target: /raid|pillage/.test(q) && nat > 0 ? NATIONS[nat].name : tc ? tc.name : mc && /hold|guard|stay/.test(q) ? mc.name : nat > 0 ? NATIONS[nat].name : null }); continue; }
     if (tech && /research|learn|scholar|discover|toward/.test(q) || tech && !focus) { out.push({ do: 'research', goal: tech }); continue; } if (focus) out.push({ do: 'mayors', city: mc?.name || hit(citiesOf(s, 0), x => x.mayor)?.name, focus }); } return out;
 }
-if (typeof module !== 'undefined') module.exports = { setFocus, MEET, hut, runRaids, site, walk, openLand, blend, closest, toGo, evolve, claim, within, get W() { return W; }, get H() { return H; }, X, Y, NB, dist, TECH, BUILD, TROOP, FOCUS, CHARTER, POLICY, TRAITS, NATIONS, PERKS, TOWN, SCOUTS, WONDER, PATH, setPath, pathParts, wonders, people, endPact, migrate, charterTown, goodwill, rally, settle, power, might, oddsArmy, NEAR, cityAt, armyAt, take, kill, veteran, news, newGame, endTurn, answer, command, parseLocal, totals, income, score, citiesOf, armiesOf, others, atWar, declare, rel, wares, appraise, worth, legal, seal, setGoal, setDirective, setAuto, seat, lineup, ROSTER, ERAS, MAPS, EUROPE, eraNations, forceOf, troops, alive, has, pathTo, oddsCity, city, rush };
+if (typeof module !== 'undefined') module.exports = { price, tribesOf, tribe, tribeAt, oddsTribe, courtTribe, runTribes, trespass, moodOf, mostRivals, usualRivals, capsNeeded, PEOPLES, setOrder, setFocus, MEET, hut, runRaids, site, walk, openLand, blend, closest, toGo, evolve, claim, within, get W() { return W; }, get H() { return H; }, X, Y, NB, dist, TECH, BUILD, TROOP, FOCUS, CHARTER, POLICY, TRAITS, NATIONS, PERKS, TOWN, SCOUTS, WONDER, PATH, setPath, pathParts, wonders, people, endPact, migrate, charterTown, goodwill, rally, settle, power, might, oddsArmy, NEAR, cityAt, armyAt, take, kill, veteran, news, newGame, endTurn, answer, command, parseLocal, totals, income, score, citiesOf, armiesOf, others, atWar, declare, rel, wares, appraise, worth, legal, seal, setGoal, setDirective, setAuto, seat, lineup, ROSTER, ERAS, MAPS, EUROPE, eraNations, forceOf, troops, alive, has, pathTo, oddsCity, city, rush };

@@ -60,3 +60,4 @@ h2{font-size:28px}h3{font-size:21px;margin:18px 0 8px}p{margin:6px 0}
 .quote.chosen{outline:3px solid #d8342b}
 
 .pickn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0}.pickn span{flex:0 0 96px}.pickn select{flex:1;min-width:0;font:inherit;color:inherit;background:var(--paper,transparent);border:1px solid currentColor;border-radius:10px;padding:10px 8px;min-height:44px}.pickn option{color:#222;background:#fff}
+details{margin-top:10px}summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;border-radius:12px;background:var(--soft);padding:7px 12px}

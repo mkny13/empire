@@ -108,8 +108,8 @@ Orders are standing instructions. Each person reports what they are doing and wh
 | Mayors | One of six priorities, or two blended, for the realm or one city: balanced, growth, science, war, wealth, expand. A city keeps its own order until you lift it | What to build, which land to work, when to send settlers | Builds in hands-on cities |
 | Generals, broad | Defend the realm, conquer a nation, or raid its farms | Which target first, the route, when to gather or join forces | Battles, near-miss assaults, promotions |
 | Generals, narrow | Take a named city, or hold a place on the map | The route and the timing | The same |
-| Scouts | Explore anywhere, explore a direction, or watch a rival’s border | Where to look next; troop counts at the border | Encounters |
-| Settlers | Go to a tile you pick, settle on the spot, or go home | The best land they can reach | Never; they report |
+| Scouts | Explore anywhere, explore a direction, or watch a rival’s border | Where to look next, sweeping outward from the capital with little backtracking; troop counts at the border | Encounters |
+| Settlers | Go to a tile you pick, settle on the spot, or go home | The best land they can reach. If they know of none, they look for up to six turns | Never; they report |
 | Scholars | One research goal | The steps to reach it | A new goal when one is done |
 
 **Risk is part of the order.** A careful general wants a 66% chance before attacking, a steady one 52%, a bold one 36%. A careful or daring personality shifts that by 6 or 7 points.
@@ -383,7 +383,7 @@ Empire is a web page with no server, no build step and no outside game code. Fre
 | battle.js | Company battles, and the step that matches them to the card’s odds |
 | ui.js, style.css, index.html | The phone screens |
 | ai.js | Typed orders and Claude, both optional |
-| test.js | Thirteen checks: rules, both maps, every nation, battles, settlers, encounters, older saves |
+| test.js | Fourteen checks: rules, both maps, every nation, battles, settlers, encounters, older saves |
 | sim.js, battlesim.js | Computer-played games and battles for checking balance |
 | README.md, AGENTS.md, ROADMAP.md | How to run it, rules for builders, what comes next |
 

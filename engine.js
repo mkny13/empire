@@ -647,14 +647,22 @@ function muster(s, c) { // mayors hand spare troops to a new general once there 
 
 // ---------- scouts and settlers ----------
 const DIRS = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] };
+function scoutWalk(s, from) { // steps to everywhere a scout can get to over known land
+  const D = new Map([[from, 0]]), q = [from], sail = has(s, 0, 'sailing'); for (let n = 0; n < q.length; n++) for (const j of NB[q[n]]) if (!D.has(j) && s.seen[j] && (sail || s.tiles[j].t !== 'sea')) { D.set(j, D.get(q[n]) + 1); q.push(j); }
+  return D; }
 function runScout(s, u) {
   const o = u.order; let m = s.far ? 5 : 2, tgt = null;
   if (o.k === 'watch' && alive(s, o.civ)) { const r = route(s, 0, u.tile, i => s.tiles[i].o === o.civ && s.seen[i] || NB[i].some(j => s.tiles[j].o === o.civ && s.seen[j]), { scout: 1, known: 1 }); if (r) { u.tile = r[Math.min(m, r.length) - 1] ?? u.tile; if (!r.length) { u.note = `Watching the ${NATIONS[o.civ].name}`; const n = s.armies.filter(a => a.civ === o.civ && dist(a.tile, u.tile) <= far(s, 4)).reduce((x, a) => x + troops(a), 0); if (n !== o.n) { if (n && o.n != null) log(s, 0, u.name, `${n} ${NATIONS[o.civ].adj} companies in sight ${where(s, u.tile)}.`, 'info', u.tile); o.n = n; } } else u.note = 'On the way to their border'; return; } u.note = 'Searching for them'; }
-  const d = DIRS[o.dir], value = i => { const fresh = NB[i].filter(j => !s.seen[j]).length; if (!fresh && !(s.tiles[i].hut && s.seen[i])) return -1e9; let v = -dist(i, u.tile) * 1.3 + fresh * .8 + (s.tiles[i].hut ? 6 : 0); if (d) v += ((X(i) - X(u.tile)) * d[0] + (Y(i) - Y(u.tile)) * d[1]) * 2.2; s.scouts.forEach(x => { if (x !== u) v += Math.min(5, dist(x.tile, i)) * .7; }); return v; };
-  while (m > 0) { let best = null, bv = -1e8; for (let i = 0; i < W * H; i++) if (s.seen[i] && (s.tiles[i].t !== 'sea' || has(s, 0, 'sailing'))) { const v = value(i); if (v > bv) { bv = v; best = i; } }
-    tgt = best; if (best == null) break; const r = route(s, 0, u.tile, i => i === best, { scout: 1, known: 1 }); if (!r) { // unreachable: take any reachable edge of the known world
-      const q = route(s, 0, u.tile, i => i !== u.tile && NB[i].some(j => !s.seen[j]), { scout: 1, known: 1 }); if (!q || !q.length) { tgt = null; break; } u.tile = q[0]; } else if (!r.length) { break; } else u.tile = r[0];
-    m--; within(u.tile, 2).forEach(j => { if (!s.seen[j]) s.seen[j] = s.turn; }); if (s.tiles[u.tile].hut) { hut(s, u); break; } }
+  // Scouts sweep outward from the capital in a widening spiral. They keep to a goal until it has nothing new to show, weigh what a place would
+  // reveal against the walk there, prefer going on to turning back, leave small gaps for last, and keep apart from each other.
+  const d = DIRS[o.dir], r = s.far ? 3 : 2, cap = citiesOf(s, 0).find(k => k.cap) || citiesOf(s, 0)[0], base = cap ? cap.tile : u.tile, fresh = i => within(i, r).filter(j => !s.seen[j]).length;
+  const next = () => { let best = null, bv = -1e9; const hx = X(u.tile) - X(u.last ?? u.tile), hy = Y(u.tile) - Y(u.last ?? u.tile), hl = Math.hypot(hx, hy) || 1;
+    for (const [i, n] of scoutWalk(s, u.tile)) { if (i === u.tile) continue; const g = fresh(i), hut = s.tiles[i].hut; if (!g && !hut) continue; const x = X(i) - X(u.tile), y = Y(i) - Y(u.tile), l = Math.hypot(x, y) || 1;
+      let v = g - n * 2 - dist(i, base) * .8 - (g < 4 && !hut ? 8 : 0) + (x * hx + y * hy) / l / hl * 3 + (hut ? 6 : 0); if (d) v += (x * d[0] + y * d[1]) * 2.2; s.scouts.forEach(z => { if (z !== u) v += Math.min(6, dist(z.goal ?? z.tile, i)) * .8; }); if (v > bv) { bv = v; best = i; } }
+    return best; };
+  while (m > 0) { if (u.goal == null || u.goal === u.tile || u.dir !== o.dir || (!fresh(u.goal) && !s.tiles[u.goal].hut)) { u.goal = next(); u.dir = o.dir; } tgt = u.goal; if (tgt == null) break;
+    const p = route(s, 0, u.tile, i => i === tgt, { scout: 1, known: 1 }); if (!p || !p.length) { u.goal = null; break; } if (m === 1 || u.last == null) u.last = u.tile; u.tile = p[0]; m--;
+    within(u.tile, 2).forEach(j => { if (!s.seen[j]) s.seen[j] = s.turn; }); if (s.tiles[u.tile].hut) { hut(s, u); break; } }
   if (tgt == null) { if (!u.done) { u.done = 1; log(s, 0, u.name, `I have seen all I can reach.${has(s, 0, 'sailing') ? '' : ' The rest lies over water.'} I could watch a rival's border instead.`, 'ask', u.tile); } u.note = 'Nothing left to explore on foot'; } else { u.done = 0; u.note = o.dir ? `Exploring ${o.dir}` : 'Exploring'; }
 }
 // Peoples a scout may meet, by period: name, longitude, latitude. On the real map the nearest is met; elsewhere, any of them.
@@ -703,6 +711,10 @@ function runSettler(s, u) {
   const bad = i => i == null || !openLand(s, u.civ, i, u), turns = d => Math.max(1, Math.ceil(d / pace));  const pace = s.far ? 5 : 2;
   if (u.home) { const k = citiesOf(s, u.civ).sort((a, b) => dist(a.tile, u.tile) - dist(b.tile, u.tile))[0]; if (!k) return; if (k.tile === u.tile) { s.settlers = s.settlers.filter(x => x !== u); k.pop++; claim(s, k); log(s, u.civ, 'Settlers', u.why || `We have settled back into ${k.name}, as you asked.`, u.why ? 'bad' : 'info', k.tile); return; } u.to = k.tile; }
   else { if (u.pin && bad(u.to)) { log(s, u.civ, 'Settlers', 'The place you chose is taken or too close to a town. We will look for another.', 'ask', u.tile); u.pin = 0; } if (!u.pin && bad(u.to)) u.to = null; if (u.to == null) u.to = site(s, u.civ, u.tile, u);
+    if (u.to == null && u.civ === 0 && (u.looked || 0) < 6) { // no open land known: look for some, a few turns at most
+      const fresh = i => within(i, 2).filter(j => !s.seen[j]).length; let best = null, bv = -1e9; for (const [i, d] of walk(s, 0, u.tile)) { const g = s.seen[i] && i !== u.tile ? fresh(i) : 0, v = g - d; if (g && v > bv) { bv = v; best = i; } }
+      const p = best != null && route(s, 0, u.tile, i => i === best, { known: 1 }); if (p) { u.looked = (u.looked || 0) + 1; let m = pace; for (const i of p) { if (s.armies.some(a => a.tile === i && atWar(s, a.civ, 0))) break; u.tile = i; within(i, 1).forEach(j => { if (!s.seen[j]) s.seen[j] = s.turn; }); m -= s.far && s.tiles[i].t === 'sea' ? 1 : MOVE[s.tiles[i].t]; if (m <= 0) break; }
+        if (u.looked === 1) log(s, 0, 'Settlers', 'We know of no open land we can reach, so we are looking for some ourselves.', 'info', u.tile); return; } }
     if (u.to == null) { u.home = 1; u.why = `No open land within reach, so we came home. ${has(s, u.civ, 'sailing') ? 'Other nations hold the ways out.' : 'Sailing would let us cross water.'}`; return; } }
   const p = route(s, u.civ, u.tile, i => i === u.to); if (!p) { log(s, u.civ, 'Settlers', `We cannot get to that place${has(s, u.civ, 'sailing') ? '' : ' without Sailing'}. We will look for another.`, 'ask', u.tile); u.to = null; u.pin = 0; if (u.home) { s.settlers = s.settlers.filter(x => x !== u); const k = citiesOf(s, u.civ)[0]; if (k) k.pop++; } return; }
   let m = pace; for (const i of p) { if (s.armies.some(a => a.tile === i && atWar(s, a.civ, u.civ))) break; u.tile = i; m -= s.far && s.tiles[i].t === 'sea' ? 1 : MOVE[s.tiles[i].t]; if (m <= 0) break; }

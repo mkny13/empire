@@ -20,11 +20,11 @@ Known rival cities: ${names(s.cities.filter(k => k.civ && s.seen[k.tile]).map(k 
 Research goals: ${names(Object.keys(TECH).filter(t => !has(s, 0, t)).map(t => `${t} (${TECH[t].n}: ${TECH[t].d})`))}
 Reply with JSON only: {"orders":[...],"reply":"one short sentence to the ruler, only if something could not be done or needs asking, otherwise empty"}
 Each order is one of:
-{"do":"mayors","focus":"balanced|growth|science|war|wealth|expand","city":"city name, or null for all"}
+{"do":"mayors","focus":"balanced|growth|science|war|wealth|expand, or two joined with +, such as science+wealth","city":"city name, or null for all"}
 {"do":"general","name":"general name, or null for all","order":"take|conquer|raid|defend|hold|null","target":"rival city for take, rival nation for conquer or raid, own city for hold","stance":"careful|steady|bold|null"}
 {"do":"scouts","name":"scout name, or null for all","dir":"north|south|east|west|null","watch":"rival nation or null"}
 {"do":"research","goal":"goal id"}
-You cannot declare war or make peace; if asked, say in reply that this is done from the Rivals screen. Use only names listed above.
+A general ordered against a nation we are at peace with attacks by surprise, which starts the war. You cannot formally declare war or make peace; if asked, say in reply that this is done from the Rivals screen. Use only names listed above.
 The ruler says: ${JSON.stringify(text)}`);
 };
 const listItems = (s, l) => l.map(i => `${JSON.stringify(i)} = ${itemName(s, i)}`).join('\n') || 'nothing';
@@ -35,7 +35,7 @@ AI.leader = (s, c, talk, tb, words) => {
 You are bargaining face to face with the ruler of the Roman Republic (the player). Stay in character, be vivid and brief: one to three sentences, plain modern English, no stage directions. You want your own nation to win. You may bluff, tease, refuse or change the subject, but never state numbers or facts about the game that are not below, and never speak of rules or JSON.
 Turn ${s.turn} of ${s.last}. You are ${r.war ? 'AT WAR with them' : 'at peace with them'}${r.trade ? ', with a trade pact' : ''}. Your feeling toward them: ${mood}. Your armies are ${me > you * 1.3 ? 'stronger than' : me < you * .75 ? 'weaker than' : 'about equal to'} theirs.
 ${others(s, c).filter(d => d).map(d => `You are ${atWar(s, c, d) ? 'at war' : 'at peace'} with the ${NATIONS[d].name}.`).join(' ')}
-${chasing(s, 0) ? `They are ${pathHold(s, s.civs[0].path) - s.civs[0].held} turns from winning the whole contest ${PATH[s.civs[0].path].win}, which worries you.` : ''}${chasing(s, c) ? ` You are ${pathHold(s, s.civs[c].path) - s.civs[c].held} turns from winning ${PATH[s.civs[c].path].win}.` : ''}
+${chasing(s, 0) ? `They are ${toGo(s, 0, closest(s, 0))} turns from winning the whole contest ${PATH[closest(s, 0)].win}, which worries you.` : ''}${chasing(s, c) ? ` You are ${toGo(s, c, closest(s, c))} turns from winning ${PATH[closest(s, c)].win}.` : ''}
 What you remember: ${r.memo.slice(-6).join(' ') || 'nothing yet.'}
 Things they could give you:\n${listItems(s, w.give)}\nThings you could give them:\n${listItems(s, w.get)}\nThings done together:\n${listItems(s, w.both)}
 Gold: you hold ${Math.floor(s.civs[c].gold)}; they hold ${Math.floor(s.civs[0].gold)}. Influence: you hold ${Math.floor(s.civs[c].inf)}; they hold ${Math.floor(s.civs[0].inf)}. Nobody can give more than they hold, or more than 12 a turn.

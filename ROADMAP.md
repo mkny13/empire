@@ -8,4 +8,3 @@
 4. Sound
 5. Naval combat
 6. Religion
-7. Spies

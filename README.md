@@ -18,7 +18,7 @@ No build step and no dependencies. Serve the folder and open it; saves need a we
     node sim.js 60 sensible 1                 # win rates for a scripted ruler
     node battlesim.js                         # battle match-ups
 
-`sim.js` takes: games, style (idle, away, scholar, warlord, sensible, conqueror, lead, trade, culture, peace), level (0 to 2), turns (70, 150, 250 or 400), map (random, europe), nations (classic, any, or ids like rome+france+spain), era (mix, punic, cross, armada), number of rivals. Set `FROM` to skip games, so a long run can be split. `node test.js 1/4` runs a quarter of the checks.
+`sim.js` takes: games, style (idle, away, scholar, warlord, sensible, conqueror, lead, trade, culture, peace, schemer), level (0 to 2), turns (70, 150, 250 or 400), map (random, europe), nations (classic, any, or ids like rome+france+spain), era (mix, punic, cross, armada), number of rivals. Set `FROM` to skip games, so a long run can be split. `node test.js 1/4` runs a quarter of the checks.
 
 ## Files
 

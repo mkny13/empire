@@ -2,7 +2,7 @@
 
 Empire is a phone-only, single-player strategy game in the Civilization tradition. You set direction, and mayors, generals and scouts carry it out. You can step in close whenever you want.
 
-This is the reference for anyone building Empire. It describes the version in this repository as of December 24, 2026. Only the sections named “Full game” and “Roadmap” describe things not built yet. If the game and this document disagree, one of them has a bug.
+This is the reference for anyone building Empire. It describes the version in this repository as of December 25, 2026. Only the sections named “Full game” and “Roadmap” describe things not built yet. If the game and this document disagree, one of them has a bug.
 
 ## Decisions
 
@@ -198,6 +198,24 @@ Every rival is either a trader or a warrior, and that drives how they bargain an
 - **Trust:** deals raise it. Declaring war lowers it, and breaking an agreement costs trust with the third nation too.
 - **Influence:** it builds up each turn from towns, trade pacts and policies. Spend 15 on envoys to raise trust, or 20 to rally the realm for armies 15% stronger over 6 turns.
 
+## Key goods
+
+In games longer than 70 turns, five goods decide how well an army or an industry works. Whoever controls them can hold others back. Each matters from the project that first needs it, and saltpetre, coal and oil appear on the map only then.
+
+| Good | Needed from | Without it |
+| --- | --- | --- |
+| Horses | Riding | Horse troops cost 60% more |
+| Iron | Ironwork | Ironwork adds 15% to armies instead of 45% |
+| Saltpetre | Siegecraft | Powder and Rifled Arms give half their strength |
+| Coal | Steam | Steam, Railways, Electricity and factories give about half, and trains are slower |
+| Oil | Electricity | The Combustion Engine gives half its strength and no speed, and Flight adds 10% against cities instead of 25% |
+
+- **One source supplies a whole realm.** Land you own around a city is enough; nobody has to work it.
+- **Trade fills gaps.** Each source beyond the first supplies one nation with a trade pact and none of its own, starting with those the owner trusts most. The buyer pays the owner 3 gold a turn.
+- **Selling can be refused.** You can refuse any nation, at a cost of 10 trust. Rivals refuse those they distrust, and leaders they are not fond of. Talks can put selling back on the table.
+- **Sources can be fought over.** Rivals are 60% more eager to attack a nation that holds a good they lack. Settlers favour land near a good their realm lacks.
+- **The real map uses real places:** coal in South Wales, the Ruhr and Silesia, oil at Ploiești and in Galicia, saltpetre in La Mancha, Apulia and Egypt. Some regions have little, so much of Italy’s coal has to come from Sardinia or abroad. Random land has at least three sources each of saltpetre, coal and oil.
+
 ## Encounters
 
 Scouts meet people as they explore. There are seven kinds, and none returns within the next three meetings. The people named are real ones for the era, and on the real map, the ones who lived nearest.
@@ -243,7 +261,30 @@ In a 70-turn game, countdowns can start from turn 30. In longer games that turn 
 - **Your people lean toward it.** Envoys go out on their own for leadership and trade. Mayors favour markets, wonders or granaries.
 - **Wonders** are real and one of a kind, from the Great Library to the Taj Mahal. A captured city brings its wonders with it.
 - **Culture spreads.** A small, ungarrisoned town may join a neighbour with far greater culture.
-- **Rivals can be stopped, and so can you.** Trading nations pursue trade or culture; warriors pursue neither. A card warns you when a rival’s countdown starts. Rivals who don’t trust you may end pacts or declare war when yours does.
+- **Rivals can be stopped, and so can you.** Trading nations pursue trade or culture; warriors pursue neither. A card warns you when a rival’s countdown starts. Rivals who don’t trust you may end pacts, send agents or declare war when yours does.
+
+## Agents and sabotage
+
+In games longer than 70 turns, every way of winning can be held back in secret, by you and by rivals alike. A spymaster runs one mission at a time. It costs 20 influence in the first age and 5 more in each later age, and takes three turns.
+
+| Mission | Works against | What it does |
+| --- | --- | --- |
+| Sabotage research | Learning | Burns 40% of the current project, then halves research for a while |
+| Wreck their works | Industry and culture | Ruins a wonder under way, or else idles a source of key goods, or else burns workshops |
+| Break up their trade | Trade | Ends one of their pacts, and they earn less for a while |
+| Spread a scandal | Culture | They lose 15% of their culture |
+| Turn others on them | Leadership and long peace | Two nations trust them 25 less, which can bring war |
+| Stir up a revolt | Conquest and long peace | A conquered city may break away; otherwise their three largest cities lose people |
+
+“A while” is 5 turns × the square root of length, so 9 turns in a game of 250. The same mission cannot hit the same nation again for one and a half times as long, so a leader is slowed but never frozen.
+
+- **Odds** start at 60%, 5% better or worse for each age between the two nations. A guard takes away 20%, and a recent attempt 10%. Against you, rivals have 12% less on Gentle and 8% more on Hard.
+- **Getting caught** costs about 20 trust. A failed mission is caught three times in four, and one that succeeds is traced one time in four.
+- **Guarding** costs 1 influence a turn. Rivals guard themselves when they are close to winning.
+- **Rivals choose targets by who is closest to winning**, then by who they trust least. That can be you or each other.
+- **Delegation:** tell the spymaster to hold back whoever leads, and they choose the target and the mission. A council left to steer does this only when someone is about to win.
+- **Caught spies bring a card:** demand gold, send them home for goodwill, or show the world.
+- **Warnings:** cards now also appear when a rival starts the last project or nears conquest, and offer the mission that fits.
 
 ## Optional extras
 
@@ -339,7 +380,7 @@ These rules apply past 70 turns. “Length” below means the number of turns di
 | Coastal sea, with Sailing | 3 food, 1 gold | None |
 | Desert | 0.5 gold | None |
 
-- **Resources** add to a tile: grain 2 food, gems 3 gold, iron 2 production, horses 1 food and 1 production.
+- **Resources** add to a tile: grain 2 food, gems 3 gold, iron 2 production, horses 1 food and 1 production. Once the project that needs them is known, saltpetre adds 1 production, coal 3 production, and oil 2 production and 2 gold.
 - **Growth** needs 8 food plus 4 for each person already there.
 - **Troop pay** is free for the first 4 companies, then 0.55 gold each per turn.
 - **Trade pacts** pay each side 3 gold plus 1 for each city of the nation with fewer.
@@ -359,7 +400,7 @@ These rules apply past 70 turns. “Length” below means the number of turns di
 | Settler | 26 | None | Founds a town, costs 1 person |
 | Foot | 9 | None | One company |
 | Archers | 10 | None | One company |
-| Horse | 13 | Riding | One company |
+| Horse | 13, or 21 without a source of horses in longer games | Riding | One company |
 | Siege engine | 16 | Siegecraft | One company |
 
 ### Wonders
@@ -416,15 +457,16 @@ Rivals add up the value of every item, and agree if the total clears a bar that 
 
 | Ruler | Map | Gentle | Fair | Hard |
 | --- | --- | --- | --- | --- |
-| Expands, spends well, aims for research | Random land | 75% | 58% | 25% |
-| Same | Real map | 100% | 50% | 0% |
-| Attacks early and keeps attacking | Random land | Not measured | 75% | Not measured |
-| Builds for 70 turns, then conquers | Random land | Not measured | 58% | Not measured |
-| Builds for 70 turns, then conquers | Real map | Not measured | 0% | Not measured |
+| Expands, spends well, aims for research | Random land | 92% | 33% | 17% |
+| Same | Real map | 100% | 25% | 0% |
+| Attacks early and keeps attacking | Random land | Not measured | 58% | Not measured |
+| Builds for 70 turns, then conquers | Random land | Not measured | 75% | Not measured |
+| Builds for 70 turns, then conquers | Real map | Not measured | 0%, before key goods and agents | Not measured |
 
 - **Conquest moves.** On random land conquerors won around turns 70 to 110. On the real map the conqueror took 48 cities a game on average, against none before armies sped up, but a rival finished the last project first. Winning there by conquest alone has not been seen yet.
-- **Only pressing End turn** won 2 of 12 long games on Fair on random land, and none of 4 on the real map.
-- **Research ends most long games** between turns 170 and 200 of 250, and near turn 265 of 400.
+- **Only pressing End turn** won 2 of 12 long games on Fair on random land, and none of 4 on the real map, before key goods and agents were added.
+- **Research ends most long games** between turns 165 and 215 of 250.
+- **Agents slow leaders without stalling the game.** A rival working on the last project needs about 18 turns. In the three real-map trials that got that far, striking it at every chance put its win between 3 turns earlier and 12 turns later, so whether the agents get through matters a lot. With agents switched off, the research-minded ruler won 42% to 50% of 24-game samples; with them, 33% to 54%, which is within chance.
 
 The figures below are from 70-turn games, measured before armies sped up.
 
@@ -464,7 +506,7 @@ Empire is a web page with no server, no build step and no outside game code. Fre
 | battle.js | Company battles, and the step that matches them to the card’s odds |
 | ui.js, style.css, index.html | The phone screens |
 | ai.js | Typed orders and Claude, both optional |
-| test.js | Twenty-six checks: rules, both maps, every nation, game lengths, campaigns, independent peoples, battles, settlers, encounters, older saves |
+| test.js | Thirty checks: rules, both maps, every nation, game lengths, key goods, agents, campaigns, independent peoples, battles, settlers, encounters, older saves |
 | sim.js, battlesim.js | Computer-played games and battles for checking balance |
 | README.md, AGENTS.md, ROADMAP.md | How to run it, rules for builders, what comes next |
 
@@ -559,7 +601,7 @@ The draft roster has two rulers per nation, so each needs a third. Some pairs ar
 
 ## Roadmap
 
-The owner put these on the roadmap: naval combat, religion, spies, more than two rivals, other map sizes, sound, and more than one saved game. More rivals are now built. The deep roster joins the list. The order below is a suggestion, not a decision.
+The owner put these on the roadmap: naval combat, religion, spies, more than two rivals, other map sizes, sound, and more than one saved game. More rivals and spies are now built. The deep roster joins the list. The order below is a suggestion, not a decision.
 
 | Item | What it adds | What it touches |
 | --- | --- | --- |
@@ -569,13 +611,13 @@ The owner put these on the roadmap: naval combat, religion, spies, more than two
 | Sound | Cues for cards, battles and turn end | Screens only, with an off switch |
 | Naval combat | Fleets, blockades and landings | Company types, battle ground at sea, general orders. Today armies simply cross water after Sailing |
 | Religion | Faiths that spread between cities | Culture, trust, a possible fifth ambition |
-| Spies | Agents with missions, like scouts today | Scout orders, trust, what each side can see |
 
 ## Known limits
 
 - Nothing has been tested on a real phone. Tests used phone-sized browser windows.
 - Claude’s live negotiating has been tested only with a stand-in.
 - One game is saved at a time, on one device.
+- Rivals do not send generals to seize a particular source; they only pick fights more readily with nations that hold what they lack.
 - There are no warships. Ships only carry people, and raiders show as a flag beside the town they threaten, not as an army.
 - With two trading nations as rivals, doing nothing won 94% of Fair games when last measured.
 - Some match-ups between nations and maps have not been measured on their own.

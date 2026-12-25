@@ -25,6 +25,9 @@ Each order is one of:
 {"do":"general","name":"general name, or null for all","order":"take|conquer|raid|defend|hold|clear|null","target":"rival city or independent people for take, rival nation for conquer or raid, own city for hold; clear means beat unfriendly peoples near our towns","stance":"careful|steady|bold|null"}
 {"do":"scouts","name":"scout name, or null for all","dir":"north|south|east|west|null","watch":"rival nation or null"}
 {"do":"research","goal":"goal id"}
+${long(s) ? `{"do":"mission","target":"rival nation","kind":"science|works|trade|scandal|rumour|revolt, or null to let the spymaster choose"}: secret agents, ${Object.entries(MISSION).map(([k, x]) => `${k} = ${x.n.toLowerCase()}`).join(', ')}
+{"do":"guard","on":true or false}: guard against foreign agents
+{"do":"embargo","target":"rival nation","on":true or false}: refuse to sell them horses, iron, saltpetre, coal and oil, or sell again` : ''}
 A general ordered against a nation we are at peace with attacks by surprise, which starts the war. You cannot formally declare war or make peace; if asked, say in reply that this is done from the Rivals screen. Use only names listed above.
 The ruler says: ${JSON.stringify(text)}`);
 };

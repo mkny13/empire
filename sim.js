@@ -10,6 +10,8 @@ const styles = {
   // the four peaceful ambitions, played by a ruler who also keeps its promises
   ...Object.fromEntries(['lead', 'trade', 'culture', 'peace'].map(p => [p, s => { styles.sensible(s); if (s.turn >= 14) E.setGoal(s, { lead: 'law', trade: 'banking', culture: 'press', peace: 'medicine' }[p]); if (s.turn >= (s.last <= 30 ? 8 : 22)) { E.setPath(s, p); if (!E.others(s, 0).some(d => E.atWar(s, 0, d))) E.setDirective(s, { lead: 'balanced', trade: 'wealth', culture: 'balanced', peace: 'growth' }[p]); }
     for (const c of E.others(s, 0)) if (s.civs[0].met.includes(c) && !E.rel(s, 0, c).trade && !E.atWar(s, 0, c)) for (const n of [0, 20, 40]) { const tb = E.legal(s, c, { give: n ? [{ k: 'gold', n }] : [], get: [], both: [{ k: 'trade' }] }); if (E.appraise(s, c, tb).ok) { E.seal(s, c, tb); break; } } }])),
+  // sensible play that also guards against agents and sends its own after whoever leads
+  schemer: s => { styles.sensible(s); s.civs[0].hinder = 1; s.civs[0].guard = s.civs[0].inf > 20 ? 1 : 0; },
   // builds first, then takes one neighbour after another, starting with the weakest
   conqueror: s => { if (s.turn < s.last * .28) return styles.sensible(s); for (const k of E.citiesOf(s, 0)) if (s.civs[0].gold > 60 && !k.town) E.rush(s, k); const w = E.others(s, 0).filter(d => E.atWar(s, 0, d)), met = E.others(s, 0).filter(c => s.civs[0].met.includes(c)).sort((a, b) => E.forceOf(s, a) - E.forceOf(s, b));
     E.setDirective(s, w.length ? 'production+war' : s.turn % 12 < 6 ? 'science' : 'production+war'); if (!w.length && met[0] != null && E.forceOf(s, 0) > E.forceOf(s, met[0]) * 1.4) E.declare(s, 0, met[0], true); const f = w.sort((a, b) => E.forceOf(s, a) - E.forceOf(s, b))[0];

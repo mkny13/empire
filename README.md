@@ -14,11 +14,11 @@ No build step and no dependencies. Serve the folder and open it; saves need a we
 
 ## Test it
 
-    node test.js                              # rules, both maps, every nation, battles, old saves
+    node test.js                              # rules, every map size, every nation, battles, old saves
     node sim.js 60 sensible 1                 # win rates for a scripted ruler
     node battlesim.js                         # battle match-ups
 
-`sim.js` takes: games, style (idle, away, scholar, warlord, sensible, lead, trade, culture, peace), level (0 to 2), turns (70 or 30), map (random, europe), nations (classic, any, or ids like rome+france+spain), era (mix, punic, cross, armada).
+`sim.js` takes: games, style (idle, away, scholar, warlord, sensible, conqueror, lead, trade, culture, peace, schemer), level (0 to 2), turns (70, 150, 250 or 400), map (random, wide, europe, europe2), nations (classic, any, or ids like rome+france+spain), era (mix, punic, cross, armada), number of rivals. Set `FROM` to skip games, so a long run can be split. `node test.js 1/4` runs a quarter of the checks.
 
 ## Files
 
@@ -31,6 +31,6 @@ No build step and no dependencies. Serve the folder and open it; saves need a we
 
 ## Credits
 
-- Coastlines on the Europe map are drawn from [Natural Earth](https://www.naturalearthdata.com/), which is in the public domain.
+- Coastlines on the Europe maps and the later town names come from [Natural Earth](https://www.naturalearthdata.com/), which is in the public domain.
 - Figtree and Grenze load from Google Fonts, under the SIL Open Font License.
 - Freeciv informed the shape of the rules. None of its code or art is used.

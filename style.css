@@ -9,8 +9,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 h2,h3,.big{font-family:Grenze,Georgia,serif;font-weight:800;line-height:1.05;margin:0}
 h2{font-size:28px}h3{font-size:21px;margin:18px 0 8px}p{margin:6px 0}
 #app{height:100%;display:flex;flex-direction:column;max-width:760px;margin:auto}
-#top{display:flex;gap:6px;align-items:center;color:#fff;padding:calc(6px + env(safe-area-inset-top,0px)) 10px 6px}
-#top button{min-height:44px;border-radius:10px;padding:2px 8px;text-align:left;line-height:1.15;font-weight:800}#top small{display:block;font-weight:500;font-size:13px;color:#d9c5e6}
+#top{display:flex;gap:2px;align-items:center;color:#fff;padding:calc(6px + env(safe-area-inset-top,0px)) 10px 6px}
+#top button{min-height:44px;border-radius:10px;padding:2px 6px;text-align:left;line-height:1.15;font-weight:800}#top small{display:block;font-weight:500;font-size:13px;color:#d9c5e6}
 #sci{flex:1}#sci i{display:block;height:5px;border-radius:3px;background:#6a4785;overflow:hidden;margin-top:3px}#sci b{display:block;height:100%;background:#6fd3ff}
 #sci span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #stage{flex:1;position:relative;overflow:hidden;background:#4a2a60;min-height:180px}
@@ -46,7 +46,7 @@ h2{font-size:28px}h3{font-size:21px;margin:18px 0 8px}p{margin:6px 0}
 .table{display:grid;grid-template-columns:1fr 1fr;gap:10px}.table>div{background:var(--soft);border-radius:14px;padding:10px}.table h4{margin:0 0 6px;font-size:15px}
 .chip{display:flex;justify-content:space-between;align-items:center;gap:4px;background:var(--paper);border-radius:10px;padding:4px 4px 4px 10px;margin-bottom:6px;min-height:44px;font-weight:700;font-size:14px;line-height:1.2}.chip button{min-width:36px;height:40px;border-radius:8px;font-weight:800;font-size:18px}
 .add{width:100%;min-height:44px;border-radius:10px;border:2px dashed var(--line);font-weight:700;font-size:14px}
-.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--wax)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;box-shadow:inset 0 0 0 1px #ffffff55;height:100%;background:var(--wax)}
 @media(max-height:620px){#tray:not(:empty){max-height:60%}}
 @media(prefers-reduced-motion:reduce){.unit{transition:none}}
 .quote .btn:not(.on){background:var(--paper)}.chip{flex-wrap:wrap}.chip>:first-child{flex:1 1 auto}.chip>:last-child{margin-left:auto}
@@ -63,3 +63,8 @@ h2{font-size:28px}h3{font-size:21px;margin:18px 0 8px}p{margin:6px 0}
 .pickn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0}.pickn span{flex:0 0 96px}.pickn select{flex:1;min-width:0;font:inherit;color:inherit;background:var(--paper,transparent);border:1px solid currentColor;border-radius:10px;padding:10px 8px;min-height:44px}.pickn option{color:#222;background:#fff}
 details{margin-top:10px}summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;border-radius:12px;background:var(--soft);padding:7px 12px}
 #dock .skip{background:#8f1712}#dock .skip:disabled{opacity:.4}
+
+.tabs{display:grid;grid-template-columns:repeat(4,auto);gap:4px;position:sticky;top:-16px;background:var(--paper);padding:6px 0;z-index:1}.tabs button{min-height:44px;border-radius:11px;background:var(--soft);font-weight:800;font-size:14px;padding:0 4px}.tabs [aria-selected=true]{background:var(--plum);color:#fff}
+.sum{display:flex;justify-content:space-between;gap:12px;margin:4px 0}.sum.bad b{color:var(--bad)}
+.tab{width:100%;border-collapse:collapse;font-size:15px}.tab th{font-size:13px;font-weight:500;color:var(--dim);text-align:right;padding:4px}.tab th:first-child{text-align:left}.tab td{text-align:right;padding:8px 4px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}.tab td:first-child{text-align:left}.tab small{display:block;color:var(--dim);font-size:13px}.tab tr[data-a]{cursor:pointer}
+.tag{min-height:44px;border-radius:11px;background:var(--paper);font-weight:700;font-size:14px;padding:0 12px;margin:6px 6px 0 0}

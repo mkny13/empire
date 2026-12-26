@@ -6,14 +6,14 @@ This is the reference for anyone building Empire. It describes the version in th
 
 ## Decisions
 
-The owner made these choices on December 23 and 24, 2026. Build to them, and ask before changing one.
+The owner made these choices between December 23 and 25, 2026. Build to them, and ask before changing one.
 
 | Question | Decision | In the game today |
 | --- | --- | --- |
 | Should commanding a battle beat the quick roll? | The base odds are the same. A smart player can make better decisions within them | Built |
 | How well should the realm run if you do nothing? | Balanced, shading toward well, and depending on difficulty | Built: a council steers when you don’t |
 | Should peace have a second way to win? | Yes. Four peaceful ambitions: leadership, trade, culture and a long peace | Built |
-| How big should the game grow? | Bigger | Yes: the real map is 74 by 78 tiles, with up to nine rivals and about 50 to 60 independent peoples |
+| How big should the game grow? | Bigger, and then bigger again | Yes: the large real map is 100 by 106 tiles, with nine rivals and about 65 independent peoples. Large random land is 26 by 34, with up to seven |
 
 | Other questions | Decision | In the game today |
 | --- | --- | --- |
@@ -31,6 +31,8 @@ The owner made these choices on December 23 and 24, 2026. Build to them, and ask
 | Must you declare war to attack? | No. Surprise attacks are possible; declaring war is a diplomatic tool | Built |
 | Can goals be combined? | Yes. Several target victories at once, and two priorities blended | Built |
 | How fine is the real map? | Fine enough that Rome is one city in Italy | Built |
+| How should a long game begin? | Slowly, with quiet stretches of building and gathering, one scout, and one company on foot or horse | Built |
+| Where does the player see the state of the realm? | Influence always in view, and a page each for economy, government, culture, and diplomacy and spies | Built |
 
 ## Design pillars
 
@@ -63,8 +65,8 @@ Battlefield · You move companies or pick a plan · Left alone, the general figh
 | Choice | Options |
 | --- | --- |
 | When | Mixed, about 210 BC, about 1190, or about 1590. A dated era keeps everyone within roughly one lifetime |
-| Who | Your nation, how many rivals, and each rival by name or “Surprise me”. The real map starts with as many as fit, up to nine. Random land has two to four, three to start with |
-| Where | Random land, or a real map of Europe and the Mediterranean |
+| Who | Your nation, how many rivals, and each rival by name or “Surprise me”. The real maps start with as many as fit, up to nine. Large random land has up to seven, five to start with, and small random land up to four, three to start with |
+| Where | Random land or a real map of Europe and the Mediterranean, each in two sizes. Large random land is the first choice |
 | How long | 250 turns to start with, or 150, 400, or a quick 70. A 70-turn game has three ages, the longer ones five |
 | Against | Gentle, Fair or Hard. Rivals earn less, the same or more |
 
@@ -79,7 +81,9 @@ The nations in each era:
 
 - **Temperament matters.** An even mix of traders and warriors makes the most even game, so “Surprise me” alternates them. Two traders alone are much easier. On the real map, the first two are picked from your nearest neighbours.
 - **One nation per place.** Two nations that held the same capital cannot meet, such as Byzantium and the Ottomans.
-- **The real map** is 74 by 78 tiles of about 45 km each, against 15 by 20 for random land. People move and see further on it. Nations start at their real capitals, and new towns take the name of the nearest real city still free. The straits at Dover, Gibraltar, Messina and the Bosporus can be walked across, so nobody is cut off.
+- **The real map** is 100 by 106 tiles of about 33 km each in its large size and 74 by 78 tiles of about 45 km in the other. People move and see further on both. Nations start at their real capitals, and new towns take the name of the nearest real city still free. The straits at Dover, Gibraltar, Messina and the Bosporus can be walked across, so nobody is cut off.
+- **Random land** is 26 by 34 tiles in its large size and 15 by 20 in the small one. Starts on the large one are at least 7 to 12 steps apart, depending on how many nations play.
+- **You begin with one city, one scout and one company.** Peoples known above all for their cavalry start with horse instead of foot: Macedon, Numidia, the Ayyubids, the Almohads, Castile, Hungary, the Ottomans, Poland-Lithuania and Morocco. The same goes for every rival.
 
 ## A turn, and how a game ends
 
@@ -98,6 +102,36 @@ Skipping a card is allowed. Promotions and policies wait for you. A battle is fo
 | Conquest | A nation holds every capital, or more than half of them when there are more than three nations. Longer games also ask for half of all cities. You also lose if your last city falls |
 | Score | The turns run out; people, cities, buildings, research and land all count |
 | Called early | From turn 20, every 10 turns, the council may offer to call a decided game, won or lost |
+
+## The pace of a long game
+
+A game longer than 70 turns opens slowly. There should be stretches where nothing happens but building and gathering, and speed should come from what the realm has built up.
+
+| What | At first | Later |
+| --- | --- | --- |
+| Growth and building | Cost about twice as much | The extra cost shrinks to nothing over the first 40% of the game |
+| Research | The first three projects cost 40%, 60% and 80%, so something arrives early | Listed prices |
+| First build | Each capital starts with 14 work already stored | |
+| Offers from rivals | Held back for the first tenth of the game. Peace and trade pacts always reach you | At most one every few turns |
+| First meetings | Rivals nearby come calling from turn 14. After you know three nations, a meeting is a report, not a question | |
+| Wars between nations | None started before turn 30 | Full eagerness by turn 80 |
+| Peaceful ambitions | Closed | Countdowns open at 60% of the game |
+
+- **Small news stays small.** Events far from home go to Reports without covering the map.
+- **A quiet turn says what is coming:** the next building, project or growth, and in how many turns.
+- **Armies are not slowed.** Only growth, building and events are.
+
+Turns with nothing to answer and nothing to read, in games of 250 turns on Fair:
+
+| Turns | Small random land, before | After | Real map, before | After |
+| --- | --- | --- | --- | --- |
+| 1 to 10 | 29% | 53% | 10% | 55% |
+| 11 to 20 | 24% | 49% | 5% | 55% |
+| 21 to 40 | 11% | 48% | 1% | 25% |
+| 41 to 70 | 7% | 41% | 0% | 20% |
+| 71 to 110 | Not compared | Not compared | 0% | 11% |
+
+The real-map figures after the change come from two games. For comparison, 45 turns of Freeciv were played by hand against five computer rivals: about 30 of those turns needed no decision, the second city was a gift found by exploring, and no battle was fought. In logs of three computer-only Freeciv games, 80% to 88% of the first 20 turns under the slower rules held nothing but growth, falling to about 40% by turns 41 to 70. The two counts are not made the same way, so compare the shape, not the numbers.
 
 ## Delegation
 
@@ -124,6 +158,17 @@ A council steers from the first turn until you set a priority for the realm. Cit
 - **Waiting choices:** promotions and policies are settled after five turns.
 - **Plain offers:** peace, or a trade pact with nothing else attached, is accepted instead of lapsing.
 - **Gold:** it raises towns to cities and finishes building work, but only after three turns without any order from you.
+
+## The realm at a glance
+
+The top bar shows the turn, gold, influence and research. The Realm button opens four pages, and the game remembers which one you used last. Each shows figures next to the choices that change them.
+
+| Page | What it shows | What you can do there |
+| --- | --- | --- |
+| Economy | Gold, production, people and science; where gold comes from and goes; key goods; every city’s people, food, production, gold and current work | Set priorities, open a city, raise a town to a city |
+| Government | Influence, policies held and coming, how many places the realm can hold with ease, places close to rising, troop pay | Let the council steer or take over, rally the realm, set priorities, choose ambitions |
+| Culture | Culture and its sources, every known nation’s total, wonders built, under way and open, what each city is known for | Start a wonder in the city that would finish it soonest, pursue a culture win |
+| Diplomacy | Influence, the spymaster, every nation met, independent peoples | Talk, send envoys or agents, end pacts, declare war |
 
 ## Cities, towns and growth
 
@@ -196,7 +241,7 @@ Every rival is either a trader or a warrior, and that drives how they bargain an
 - **The table:** gold, gold per turn, influence, research, maps, cities, war on a third nation, trade pacts and peace can all be traded. The Seal button says whether they would agree.
 - **Tone:** once a turn with each rival you can be friendly, reason with them, or press them. What works depends on the leader.
 - **Trust:** deals raise it. Declaring war lowers it, and breaking an agreement costs trust with the third nation too.
-- **Influence:** it builds up each turn from towns, trade pacts and policies. Spend 15 on envoys to raise trust, or 20 to rally the realm for armies 15% stronger over 6 turns.
+- **Influence** is always shown beside gold. Each turn brings 1, plus 0.75 for each trade pact, 0.25 for each town and each policy, and more from some wonders, the Telegraph and the League of nations. It buys envoys to a rival for 15, envoys to an independent people for 10, a rally for 20 (armies 15% stronger over 6 turns), agents’ missions, and the union of a friendly people. Tapping it shows where it comes from, what each thing costs and how many turns away that is.
 
 ## Key goods
 
@@ -256,7 +301,7 @@ A nation can pursue several peaceful ambitions at once, and everyone can see the
 | Culture | Four wonders, and 75% more culture than any rival | 8 turns |
 | Long peace | 25% more people than any rival, and no wars | 20 turns |
 
-In a 70-turn game, countdowns can start from turn 30. In longer games that turn grows with the length, so it is 107 in a game of 250, and hold times grow with its square root, so 8 turns become 15.
+In a 70-turn game, countdowns can start from turn 30. In longer games that turn grows with the length, so it is 150 in a game of 250, and hold times grow with its square root, so 8 turns become 15.
 
 - **Your people lean toward it.** Envoys go out on their own for leadership and trade. Mayors favour markets, wonders or granaries.
 - **Wonders** are real and one of a kind, from the Great Library to the Taj Mahal. A captured city brings its wonders with it.
@@ -334,7 +379,7 @@ These rules apply past 70 turns. “Length” below means the number of turns di
 - **Conquest** needs every capital with up to three nations, 70% of them with four to six, and more than half with seven or more. It also needs half of all cities.
 - **Capitals** defend at 1.7 times strength instead of 1.25.
 - **Giants draw enemies.** Rivals go to war more readily with a nation far larger than the average.
-- **Rivals on the real map** aim for 8 places at the start and one more every 8, 5.5 or 4 turns, from Gentle to Hard. For everyone there, each place beyond the twelfth adds another 8 work to the price of settlers.
+- **Rivals on the real map** aim for 8 places at the start, or 10 on the large one, and one more every 10, 7 or 4.5 turns, from Gentle to Hard. For everyone there, each place beyond the twelfth adds another 8 work to the price of settlers.
 
 | Age | Project | Listed cost | Needs | Gives |
 | --- | --- | --- | --- | --- |
@@ -381,7 +426,7 @@ These rules apply past 70 turns. “Length” below means the number of turns di
 | Desert | 0.5 gold | None |
 
 - **Resources** add to a tile: grain 2 food, gems 3 gold, iron 2 production, horses 1 food and 1 production. Once the project that needs them is known, saltpetre adds 1 production, coal 3 production, and oil 2 production and 2 gold.
-- **Growth** needs 8 food plus 4 for each person already there.
+- **Growth** needs 8 food plus 4 for each person already there. In long games it takes more at first; see The pace of a long game.
 - **Troop pay** is free for the first 4 companies, then 0.55 gold each per turn.
 - **Trade pacts** pay each side 3 gold plus 1 for each city of the nation with fewer.
 
@@ -453,19 +498,23 @@ Rivals add up the value of every item, and agree if the total clears a bar that 
 
 ## Balance
 
-**Long games** of 250 turns were measured with three rivals on random land, 12 games per figure, and nine rivals on the real map, 4 games per figure. Chance alone would give 25% and 10%.
+**Long games** of 250 turns were measured with the usual number of rivals: five on large random land, three on small, and nine on the real maps. Random land has 12 to 18 games per figure, the real maps 4. Chance alone would give 17%, 25% and 10%.
 
 | Ruler | Map | Gentle | Fair | Hard |
 | --- | --- | --- | --- | --- |
-| Expands, spends well, aims for research | Random land | 92% | 33% | 17% |
-| Same | Real map | 100% | 25% | 0% |
-| Attacks early and keeps attacking | Random land | Not measured | 58% | Not measured |
-| Builds for 70 turns, then conquers | Random land | Not measured | 75% | Not measured |
-| Builds for 70 turns, then conquers | Real map | Not measured | 0%, before key goods and agents | Not measured |
+| Expands, spends well, aims for research | Large random land | 75% | 17% | 0% |
+| Same | Small random land | 67% | 33% | 8% |
+| Same | Large real map | 50% | 0% | 0% |
+| Same | Real map | 100% | 0% | 0% |
+| Attacks early and keeps attacking | Small random land | Not measured | 67% | Not measured |
+| Builds for 70 turns, then conquers | Large random land | Not measured | 33% | Not measured |
+| Same | Small random land | Not measured | 67% | Not measured |
+| Same | Real map | Not measured | 0%, before key goods, agents and the slower opening | Not measured |
 
-- **Conquest moves.** On random land conquerors won around turns 70 to 110. On the real map the conqueror took 48 cities a game on average, against none before armies sped up, but a rival finished the last project first. Winning there by conquest alone has not been seen yet.
-- **Only pressing End turn** won 2 of 12 long games on Fair on random land, and none of 4 on the real map, before key goods and agents were added.
-- **Research ends most long games** between turns 165 and 215 of 250.
+- **The Fair figure is close to chance** for a ruler who only builds. That is what even terms should give. Only 4 games per figure were played on the real maps, so 0% there may only be bad luck.
+- **Conquest moves.** Before the slower opening, conquerors on small random land won around turns 70 to 110. On the real map the conqueror took 48 cities a game on average, against none before armies sped up, but a rival finished the last project first. Winning there by conquest alone has not been seen yet.
+- **Only pressing End turn** won none of 12 long games on Fair on small random land and none of 6 on large.
+- **Research ends most long games** between turns 160 and 230 of 250.
 - **Agents slow leaders without stalling the game.** A rival working on the last project needs about 18 turns. In the three real-map trials that got that far, striking it at every chance put its win between 3 turns earlier and 12 turns later, so whether the agents get through matters a lot. With agents switched off, the research-minded ruler won 42% to 50% of 24-game samples; with them, 33% to 54%, which is within chance.
 
 The figures below are from 70-turn games, measured before armies sped up.
@@ -506,7 +555,7 @@ Empire is a web page with no server, no build step and no outside game code. Fre
 | battle.js | Company battles, and the step that matches them to the card’s odds |
 | ui.js, style.css, index.html | The phone screens |
 | ai.js | Typed orders and Claude, both optional |
-| test.js | Thirty checks: rules, both maps, every nation, game lengths, key goods, agents, campaigns, independent peoples, battles, settlers, encounters, older saves |
+| test.js | Thirty-five checks: rules, every map size, every nation, game lengths, key goods, agents, campaigns, independent peoples, battles, settlers, encounters, older saves |
 | sim.js, battlesim.js | Computer-played games and battles for checking balance |
 | README.md, AGENTS.md, ROADMAP.md | How to run it, rules for builders, what comes next |
 
@@ -517,7 +566,7 @@ Buttons, typed orders and Claude all feed the same rules. The rules never touch 
 1. **Buttons first.** Every feature must work without typing and without Claude.
 2. **Real history only.** Check every name, and do not invent one.
 3. **Keep rules off the screen.** engine.js and battle.js must run in Node, and the game state must stay plain JSON.
-4. **Keep old saves working.** The save version is 6. Games begun on the first, coarser real map keep it. When the state changes, raise it and extend `migrate`.
+4. **Keep old saves working.** The save version is 7. Games keep the map they began on, so a new size needs a new entry in `MAPS`. When the state changes, raise it and extend `migrate`.
 5. **Watch shared names.** The scripts share one scope, so a top-level name in one file cannot be reused in another.
 6. **Do not trust Claude’s text.** Escape it, and pass its orders and deals through the same checks as a tap.
 7. **Test before finishing.** Run `node test.js`, and check screens 360 pixels wide in light and dark.
@@ -601,22 +650,41 @@ The draft roster has two rulers per nation, so each needs a third. Some pairs ar
 
 ## Roadmap
 
-The owner put these on the roadmap: naval combat, religion, spies, more than two rivals, other map sizes, sound, and more than one saved game. More rivals and spies are now built. The deep roster joins the list. The order below is a suggestion, not a decision.
+The owner put these on the roadmap: naval combat, religion, spies, more than two rivals, other map sizes, sound, and more than one saved game. More rivals, spies and other map sizes are now built. The deep roster joins the list. The order below is a suggestion, not a decision.
 
 | Item | What it adds | What it touches |
 | --- | --- | --- |
-| More map sizes | The bigger game the owner chose | Start positions, map drawing speed, turn length |
 | Deep roster and successions | Countries with lasting strengths, rulers who change with each age | Roster data, trust, a succession card, balance per nation |
 | Several saved games | More than one game at once | Save keys, a list of games, moving today’s save over |
 | Sound | Cues for cards, battles and turn end | Screens only, with an off switch |
 | Naval combat | Fleets, blockades and landings | Company types, battle ground at sea, general orders. Today armies simply cross water after Sailing |
 | Religion | Faiths that spread between cities | Culture, trust, a possible fifth ambition |
 
+## Ideas from the research
+
+An outside research report compared the Civilization series and its rivals. Much of what it praises is already here: towns beside cities, generals who carry armies, influence, rulers who change with the ages, key goods, sabotage, land that improves without builders, and costs that rise with a large realm instead of a hard cap. The ideas below are not built and not decided.
+
+| Idea | What it would add | What it would cost |
+| --- | --- | --- |
+| A plan for the realm every 20 turns | A regular big decision, and a rhythm of peaks and lulls | One more thing to remember between turns; overlaps with priorities |
+| Two-way choices when a city reaches a size | Cities grow apart through quick choices | More cards. May clash with the decision that a city’s character is not chosen |
+| A limited number of orders each turn | Makes what you attend to matter, and shortens late turns | Can feel like being held back; delegation already limits taps |
+| Key goods as a must for the last projects | Makes sources worth a war or a pact late on | A nation with poor land could be shut out of a win |
+| A goal from each new ruler | Gives successions a purpose | Another thing to track; needs the roster work first |
+| War support and sanctions | Peaceful nations can hurt an aggressor | More trust rules to explain |
+| Late crises | Keeps a decided game uncertain | Can feel unfair to a player who earned the lead |
+| Previews before a choice, and one undo | Shows what a priority or policy would change; forgives a slip | A lot of screen work. Undo could also be used to peek |
+| Limits on what mayors may spend | Nobody has to check on them | Mayors may stop when a push was wanted |
+
+The report also warns against three things: religion that needs steering unit by unit, resets that take away what the player built when an age changes, and showing every system in the first 20 turns. Religion is on the roadmap, so the first warning bears on how it would be built.
+
 ## Known limits
 
 - Nothing has been tested on a real phone. Tests used phone-sized browser windows.
 - Claude’s live negotiating has been tested only with a stand-in.
 - One game is saved at a time, on one device.
+- Late turns on the large real map take about half a second to work out on the test computer. A phone will need longer; how much is not known.
+- The large real map holds 350 to 400 places by turn 150. Once the lists of historical names run out, new towns take the names of real places as they are called today, whatever the era.
 - Rivals do not send generals to seize a particular source; they only pick fights more readily with nations that hold what they lack.
 - There are no warships. Ships only carry people, and raiders show as a flag beside the town they threaten, not as an army.
 - With two trading nations as rivals, doing nothing won 94% of Fair games when last measured.
@@ -628,7 +696,7 @@ The owner has not decided these. Each blocks only its own roadmap item.
 
 | Question | Why it matters |
 | --- | --- |
-| Should random land come in larger sizes? | It fits four rivals at most today |
+| Which ideas from the research should be built? | They pull in different directions; see Ideas from the research |
 | How long should the usual game be? | New games start on 250 turns, a guess; 150 and 400 are one tap away |
 | May rulers in one nation be centuries apart? | Close generations feel natural, but some nations lack three well-documented ones |
 | Which roadmap item comes first? | Rivals and roster change the most code, so later items build on them |

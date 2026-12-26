@@ -1,4 +1,4 @@
-// node sim.js [games] [style] [level] [turns] [map: random|europe] [nations: classic, any, or ids joined by +] [era] [rivals]
+// node sim.js [games] [style] [level] [turns] [map: random|wide|europe|europe2] [nations: classic, any, or ids joined by +] [era] [rivals]
 // plays whole games with a simple scripted ruler and prints balance numbers
 const E = require('./engine.js'), N = +process.argv[2] || 60;
 const FROM = +process.env.FROM || 0; // skip this many games, to split a long run
